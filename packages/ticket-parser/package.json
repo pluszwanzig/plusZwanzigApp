@@ -1,0 +1,17 @@
+{
+  "name": "@pluszwanzig/ticket-parser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "gen-schema": "node scripts/gen-schema.ts"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "@pluszwanzig/domain": "0.1.0"
+  }
+}

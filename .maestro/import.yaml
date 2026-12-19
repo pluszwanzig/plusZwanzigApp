@@ -1,0 +1,37 @@
+# Import a ticket PDF via the file picker, the day before travel: no question, filed "just in case".
+# scripts/e2e.sh puts the PDF into Downloads and sets the clock first; TICKET_FILE is its file name.
+# All steps use test IDs, so the flows work in any app language.
+appId: io.github.pluszwanzig.app
+name: Import
+---
+- runFlow: import-steps.yaml
+# The save button sits at the end of the form.
+- scrollUntilVisible:
+    element:
+      id: review-save
+    centerElement: true
+    timeout: 30000
+# The journey is still ahead: no question, only the hint.
+- assertVisible:
+    id: release-later
+- assertNotVisible:
+    id: release-yes
+- tapOn:
+    id: review-save
+- extendedWaitUntil:
+    visible:
+      id: detail-screen
+    timeout: 10000
+# Not lifted: no evidence reminder.
+- assertNotVisible:
+    id: evidence-reminder-missing
+- assertNotVisible:
+    id: evidence-reminder-noImage
+- scrollUntilVisible:
+    element:
+      id: show-ticket
+    centerElement: true
+- back
+- assertVisible:
+    id: tickets-screen
+- assertVisible: '.*→.*'

@@ -1,0 +1,40 @@
+# Create a backup; the share menu is only opened and closed again.
+# BACKUP_PASSWORD comes from scripts/e2e.sh (a test password for the emulator only).
+appId: io.github.pluszwanzig.app
+name: Export backup
+---
+- launchApp
+- tapOn:
+    id: tab-settings
+- scrollUntilVisible:
+    element:
+      id: settings-export
+    centerElement: true
+- tapOn:
+    id: settings-export
+- tapOn:
+    id: password
+- inputText: ${BACKUP_PASSWORD}
+- tapOn:
+    id: password-repeat
+- inputText: ${BACKUP_PASSWORD}
+- hideKeyboard
+- tapOn:
+    id: export-start
+# The share menu (or, with a single target, that app directly) covers the app.
+- extendedWaitUntil:
+    notVisible:
+      id: password-repeat
+    timeout: 60000
+# Back until the app is in front again and reports success.
+- repeat:
+    while:
+      notVisible:
+        id: export-done
+    times: 4
+    commands:
+      - back
+      - waitForAnimationToEnd:
+          timeout: 3000
+- assertVisible:
+    id: export-done

@@ -1,0 +1,523 @@
+{
+  "app": {
+    "name": "+20",
+    "quickActionShow": "Show ticket"
+  },
+  "common": {
+    "back": "Back",
+    "close": "Close",
+    "cancel": "Cancel",
+    "done": "Done",
+    "yes": "yes",
+    "no": "no",
+    "comingSoon": "Coming in a later version.",
+    "dbError": "The database could not be opened. Please restart the app.",
+    "crashTitle": "An error occurred.",
+    "crashText": "An error in the app. Your tickets are safely stored.",
+    "crashRetry": "Reload"
+  },
+  "tabs": {
+    "tickets": "Tickets",
+    "search": "Search",
+    "settings": "Settings"
+  },
+  "setup": {
+    "headline": "Tickets with a lifted train restriction, in one place.",
+    "intro": "For train tickets whose train restriction has been lifted. +20 stores the ticket, your proof and the deadline until which you can use it.",
+    "features": {
+      "tickets": {
+        "title": "Keeps your free tickets",
+        "text": "All in one place, ready to show."
+      },
+      "proof": {
+        "title": "Keeps the proof",
+        "text": "Photo, screenshot or note – in case the conductor asks."
+      },
+      "deadlines": {
+        "title": "Watches the deadlines",
+        "text": "Shows what expires soon."
+      },
+      "offline": {
+        "title": "Stays on your phone",
+        "text": "No account, no internet."
+      }
+    },
+    "start": "Import your first ticket",
+    "later": "Later",
+    "restore": "New phone? Restore a backup"
+  },
+  "list": {
+    "title": "Your tickets",
+    "owed_zero": "No open tickets.",
+    "owed_one": "1 open ticket.",
+    "owed_other": "{count} open tickets.",
+    "empty": "No tickets saved yet.",
+    "sectionOpen": "Open · Train restriction lifted",
+    "sectionPlanned": "Just in case · Train restriction not lifted yet",
+    "days_one": "1 day",
+    "days_other": "{count} days",
+    "usableUntil": "Usable until {date}",
+    "usableUntilSoon": "Usable until {date}. Expires soon.",
+    "printedExpired": "Expired on {date} according to the print.",
+    "printedUntil": "Printed validity only until {date}",
+    "onTimeQuestion": "on time?",
+    "lineDelay": "+{minutes} min",
+    "lineCancelled": "Cancelled",
+    "noPdfLine": "No PDF – cannot be shown.",
+    "archiveLink": "View archive",
+    "addTicket": "+ Add ticket",
+    "sectionDue": "Day of travel · today",
+    "dueQuestion": "Train restriction lifted?",
+    "dueYes": "Yes, lifted",
+    "dueNo": "No, I travelled",
+    "liftAction": "Train restriction lifted"
+  },
+  "detail": {
+    "subtitle": {
+      "planned": "Train restriction not lifted yet.",
+      "delay": "{train}: +{minutes} minutes late.",
+      "cancelled": "{train} was cancelled.",
+      "released": "Train restriction lifted. You can take another train.",
+      "redeemed": "Used.",
+      "expired": "Expired, not used."
+    },
+    "released": "Train restriction lifted",
+    "releasedByUser": "Set by you: {reason} on {date}.",
+    "undo": "Undo",
+    "redeemedOn": "Used on {date}.",
+    "usableUntil": "Usable until",
+    "printedUntil": "Printed validity until",
+    "deadlineSource": "One year from the day of travel, according to Deutsche Bahn's FAQ on passenger rights.",
+    "plannedUsableHint": "Only applies once the train restriction is lifted. Until then the print counts.",
+    "train": "Train",
+    "travelDate": "Day of travel",
+    "planned": "Scheduled",
+    "offer": "Fare",
+    "classShort": "Class {n}",
+    "order": "Order",
+    "evidenceCount_one": "1 proof saved",
+    "evidenceCount_other": "{count} proofs saved",
+    "addEvidence": "+ Add proof",
+    "evidenceReminder": {
+      "missing": {
+        "title": "Proof still missing",
+        "text": "A screenshot from DB Navigator or a photo of the departure board helps at a ticket check."
+      },
+      "noImage": {
+        "title": "No picture as proof yet",
+        "text": "The delay is noted. A screenshot from the DB Navigator or a photo of the departure board backs it up at the ticket check."
+      }
+    },
+    "removeEvidence": "Remove",
+    "evidenceMinutes": "+{n} min",
+    "evidenceCancelled": "Cancelled",
+    "show": "Show",
+    "redeemed": "Used",
+    "changeStatus": "Change status",
+    "noPdf": {
+      "title": "No PDF",
+      "text": "Showing the ticket only works with Deutsche Bahn's original PDF. You can add it any time.",
+      "add": "Add PDF"
+    },
+    "status": {
+      "title": "Change status",
+      "release": "Lift train restriction",
+      "releaseFrom": "Lifting is possible from {date}.",
+      "undoRelease": "Take back lifting",
+      "undoRedeem": "Take back use"
+    },
+    "redeem": {
+      "title": "When did you travel?",
+      "date": "Used on",
+      "confirm": "Mark as used"
+    },
+    "delete": {
+      "journey": "Delete journey",
+      "journeyTitle": "Really delete this journey?",
+      "journeyText": "Ticket, proof and files are permanently deleted from +20. Your booking with Deutsche Bahn is not affected.",
+      "evidenceTitle": "Remove proof?",
+      "evidenceText": "The proof and its file are deleted for good.",
+      "confirm": "Delete for good",
+      "error": "Deleting failed."
+    },
+    "evidenceTime": "{date} · {time}",
+    "departs": "dep. {time}",
+    "arrives": "arr. {time}"
+  },
+  "control": {
+    "ticketHeader": "Ticket 1/2",
+    "ticketOnlyHeader": "Ticket",
+    "proofLink": "Proof",
+    "bring": "Please have your ID and BahnCard {card} ready.",
+    "bringNoCard": "Please have your ID ready.",
+    "brightness": "Brightness at maximum, the screen stays on.",
+    "proof": {
+      "header": "Proof 2/2",
+      "ticketLink": "Ticket",
+      "title": "Train restriction lifted on {date}",
+      "disclaimer": "Compiled by the +20 app. Not a Deutsche Bahn document.",
+      "bookedTrain": "Booked train",
+      "plannedArrival": "Scheduled arrival",
+      "expectedArrival": "Expected arrival",
+      "reason": "Reason",
+      "quoteLabel": "Wording on the ticket",
+      "evidence": "Proofs",
+      "printedValidUntil": "Printed validity until",
+      "usableUntil": "Usable until",
+      "deadlineSource": "Up to one year after the original date of travel (DB FAQ on passenger rights).",
+      "reasons": {
+        "delay20": "Delay of 20 min or more at destination",
+        "cancelled": "Train cancelled",
+        "missedConnection": "Missed connection",
+        "earlyDeparture": "Early departure (timetable change)",
+        "goodwill": "Goodwill arrangement by DB",
+        "other": "Other reason"
+      },
+      "evidenceKinds": {
+        "note": "Note",
+        "photo": "Photo",
+        "screenshot": "Image"
+      }
+    }
+  },
+  "release": {
+    "title": "Lift train restriction",
+    "subtitle": "Enter reason and date.",
+    "reasonLabel": "Reason",
+    "reasons": {
+      "delay20": {
+        "title": "Delay of 20 minutes or more",
+        "text": "A delay of at least 20 minutes is expected at the destination."
+      },
+      "cancelled": {
+        "title": "Train cancelled",
+        "text": "The booked train does not run."
+      },
+      "missedConnection": {
+        "title": "Missed connection",
+        "text": "A connecting train was missed."
+      },
+      "earlyDeparture": {
+        "title": "Early departure",
+        "text": "The train leaves earlier because of a timetable change."
+      },
+      "goodwill": {
+        "title": "DB goodwill",
+        "text": "Deutsche Bahn lifts the train restriction as a goodwill gesture."
+      },
+      "other": {
+        "title": "Other",
+        "text": "Another reason."
+      }
+    },
+    "because": {
+      "delay20": "a delay",
+      "cancelled": "a cancellation",
+      "missedConnection": "a missed connection",
+      "earlyDeparture": "an early departure",
+      "goodwill": "goodwill",
+      "other": "another reason"
+    },
+    "dateLabel": "Lifted on",
+    "attachEvidence": "+ Attach proof (helpful at a ticket check)",
+    "submit": "Lift"
+  },
+  "evidence": {
+    "title": "Add proof",
+    "subtitle": "Photo, screenshot or note about the delay.",
+    "whatLabel": "What do you have?",
+    "photo": {
+      "title": "Take a photo",
+      "text": "Departure board or notice."
+    },
+    "image": {
+      "title": "Choose an image",
+      "text": "Screenshot from the DB Navigator."
+    },
+    "attached": "Image attached",
+    "remove": "Remove",
+    "note": "Note",
+    "notePlaceholder": "e.g. what the announcement said",
+    "delayMinutes": "Delay in minutes",
+    "cancelled": "Train cancelled entirely",
+    "timestampNote": "The app sets date and time automatically.",
+    "empty": "A proof needs something: photo, image, note, minutes or cancellation.",
+    "submit": "Save proof",
+    "kinds": {
+      "note": "Note",
+      "photo": "Photo",
+      "screenshot": "Image"
+    }
+  },
+  "import": {
+    "title": "Add ticket",
+    "subtitle": "How do you want to add the ticket?",
+    "pdf": {
+      "title": "Choose PDF",
+      "badge": "Showable",
+      "text": "From your mail or downloads. Only with the PDF can you show the ticket later."
+    },
+    "manual": {
+      "title": "Type it in",
+      "badge": "Data only",
+      "text": "Enter order number, route and date yourself."
+    },
+    "shareHintLead": "Faster:",
+    "shareHint": "Tap the ticket PDF in your mail app, choose Share, pick +20. Done.",
+    "reading": "Reading the PDF …",
+    "readError": "The PDF could not be read.",
+    "unsupportedFile": "This file is not supported. Please share the ticket PDF.",
+    "saveError": "Saving failed."
+  },
+  "review": {
+    "title": "Is this right?",
+    "subtitle": "Data from the ticket PDF.",
+    "manualSubtitle": "Enter the ticket's details.",
+    "from": "From",
+    "to": "To",
+    "travelDate": "Day of travel",
+    "train": "Train",
+    "trainBound": "Train-specific",
+    "offer": "Fare",
+    "discount": "Discount",
+    "bahncard": "BahnCard {n}",
+    "price": "Price",
+    "order": "Order",
+    "printedValidity": "Printed validity",
+    "stationNotFound": "Station not found",
+    "stationNotFoundText": "“{name}” is not in our list. The name is saved anyway.",
+    "stationAmbiguous": "Station ambiguous",
+    "stationAmbiguousText": "“{name}” matches {count} stations. Which one was it?",
+    "consistent": "Barcode and text match",
+    "consistentText": "The data in the barcode matches the text of the PDF.",
+    "conflict": "Barcode and text disagree",
+    "conflictText": "For {fields}. What is printed is saved. Please check.",
+    "noBarcode": "No barcode read",
+    "noBarcodeText": "The data comes only from the PDF's text.",
+    "layoutUnknown": "Layout not recognised",
+    "layoutUnknownText": "We couldn't read everything. Please fill in the rest yourself.",
+    "duplicate": "This ticket is already here",
+    "duplicateText": "Order {order} is already saved.",
+    "duplicateAttachText": "Order {order} is already here, but without a PDF. Saving adds the PDF.",
+    "toExisting": "Go to ticket",
+    "missingFields": "Please fill in: {fields}",
+    "correct": "Correct fields",
+    "addLeg": "+ Add train",
+    "removeLeg": "Remove train",
+    "addLegNeedsDate": "Choose the day of travel first, then the train.",
+    "legTitle": "Train {n}",
+    "save": "Save ticket",
+    "fields": {
+      "from": "From",
+      "to": "To",
+      "travelDate": "Day of travel",
+      "validFrom": "Valid from",
+      "validUntil": "Valid until",
+      "train": "Train",
+      "departure": "Departure",
+      "arrival": "Arrival",
+      "offer": "Fare",
+      "travelClass": "Class",
+      "discount": "Discount",
+      "price": "Price",
+      "orderNumber": "Order",
+      "ticketCode": "Ticket code",
+      "bookedAt": "Booked",
+      "via": "Via",
+      "travelerName": "Traveller"
+    },
+    "placeholders": {
+      "train": "e.g. IC 2206",
+      "price": "e.g. 27.99"
+    },
+    "validityRange": "{from} to {until}",
+    "release": {
+      "question": "Train restriction lifted?",
+      "yes": "Yes, lifted",
+      "yesText": "Because of a delay, cancellation or missed connection.",
+      "no": "No, not yet",
+      "noTitle": "Train restriction not lifted yet",
+      "noText": "+20 is meant for tickets whose train restriction has been lifted. The ticket is saved under “Just in case”; you can record the lifting later.",
+      "noTextPast": "+20 is meant for tickets whose train restriction has been lifted. According to the print, this ticket has already expired and is saved in the archive. You can record the lifting there later.",
+      "delay": "Delay in minutes",
+      "delayPlaceholder": "e.g. 45",
+      "missing": "Tell us whether the train restriction was lifted.",
+      "invalidDelay": "Please enter the delay in whole minutes.",
+      "laterTitle": "The journey is still ahead.",
+      "later": "We’ll file the ticket under “Just in case”.",
+      "evidenceTip": "Tip: take a screenshot in the DB Navigator or a photo of the departure board now. After saving, attach it as proof in the ticket view.",
+      "help": "What does that mean?"
+    }
+  },
+  "picker": {
+    "date": "Choose date",
+    "time": "Choose time",
+    "dateTime": "Choose date and time"
+  },
+  "search": {
+    "comingTitle": "Search is coming.",
+    "comingText": "Soon you can check here, offline, whether you still have a free ticket for a route. Until then, a look at the ticket list helps.",
+    "tabComing": "Search, coming soon",
+    "title": "Open ticket for a route",
+    "subtitle": "Works without internet.",
+    "from": "From",
+    "to": "To",
+    "placeholder": "Station",
+    "hits": "Matches · {count}",
+    "noHits": "No open ticket for exactly this route.",
+    "hintsLabel": "Notes · without guarantee",
+    "reverseTitle": "Booked the other way round",
+    "reverseText": "The open journey goes from {from} to {to}. +20 does not check whether the ticket is also valid in the opposite direction."
+  },
+  "archive": {
+    "title": "Archive",
+    "subtitle": "Used and expired tickets.",
+    "empty": "No tickets in the archive yet.",
+    "sectionRedeemed": "Used",
+    "sectionExpired": "Expired · not used",
+    "bookedFor": "booked for {date}",
+    "traveledOn": "Travelled on {date}",
+    "traveledAsBooked": "Travelled as booked",
+    "onTime": "On time.",
+    "redeemedLater": "Train restriction lifted because of {reason}. Used {days} days later.",
+    "redeemedSameDay": "Train restriction lifted because of {reason}. Travelled on right away.",
+    "expiredOn": "Expired on {date}",
+    "expiredNote": "Not used within one year.",
+    "expiredPlanned": "Not travelled. Expired according to the print."
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Deadlines, language, backup and data.",
+    "sectionDeadline": "Deadlines",
+    "deadline": "Usable",
+    "deadlineText": "1 year after the day of travel, per DB FAQ. Fixed.",
+    "soon": "“Expires soon”",
+    "soonText": "30 days before, the ticket is marked yellow in the list.",
+    "sectionLanguage": "Sprache · Language",
+    "language": {
+      "system": "Like the phone",
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "sectionBackup": "Backup",
+    "export": "Export",
+    "import": "Import",
+    "backupNote": "Encrypted with your password. You decide where the file goes.",
+    "sectionData": "Data",
+    "deleteAll": "Delete all tickets",
+    "deleteAllTitle": "Really delete everything?",
+    "deleteAllText": "All tickets, proofs and files disappear for good. Settings stay. Without a backup there is no way back.",
+    "deleteAllDone": "Everything deleted.",
+    "licenses": "Licences and data sources",
+    "help": "Help & FAQ"
+  },
+  "backup": {
+    "password": "Password",
+    "passwordRepeat": "Repeat password",
+    "passwordRule": "At least {n} characters.",
+    "passwordWarning": "Without the password the backup cannot be restored. It cannot be reset.",
+    "passwordTooShort": "At least {n} characters, please.",
+    "passwordMismatch": "The two passwords don't match.",
+    "passwordShow": "Show",
+    "passwordHide": "Hide",
+    "exportTitle": "Export backup",
+    "exportSubtitle": "All data in one file, encrypted with your password.",
+    "exportStart": "Create backup",
+    "exportBusy": "Encrypting …",
+    "exportDone": "Backup created ({size}). Journeys included: {journeys}.",
+    "exportMissingFile": "A file is missing on the device. Backup cancelled.",
+    "exportError": "The backup didn't work. Please try again.",
+    "restoreTitle": "Import backup",
+    "restoreSubtitle": "Adds what's missing. Overwrites nothing.",
+    "restorePick": "Choose backup file",
+    "restoreOther": "Choose another file",
+    "restoreStart": "Restore",
+    "restoreBusy": "Decrypting and checking …",
+    "restoreDone": "Journeys added: {added}. Already there: {skipped}.",
+    "restoreDoneSettings": "Settings taken over from the backup.",
+    "restoreWrongPassword": "Wrong password. Or the file is damaged. Nothing was changed.",
+    "restoreForeign": "This is not a +20 backup.",
+    "restoreCorrupt": "The file is damaged. Nothing was changed.",
+    "restoreTooNew": "This backup comes from a newer version of +20. Please update the app first.",
+    "restoreError": "Restoring didn't work. Nothing was changed.",
+    "toTickets": "Go to tickets"
+  },
+  "licenses": {
+    "title": "Licences and data sources",
+    "subtitle": "Libraries, fonts and data used.",
+    "data": "Data",
+    "libraries": "Libraries and fonts"
+  },
+  "errors": {
+    "date-outside-validity": "The date is outside the validity.",
+    "date-in-future": "The date is in the future.",
+    "not-planned": "Only possible for a journey saved just in case.",
+    "not-released": "The train restriction isn't lifted.",
+    "not-redeemed": "The journey isn't marked as used.",
+    "already-redeemed": "Already used.",
+    "not-found": "The journey no longer exists.",
+    "invalid-date": "Please choose a valid date."
+  },
+  "help": {
+    "open": "Open help & FAQ",
+    "title": "Help & FAQ",
+    "subtitle": "What Deutsche Bahn says – and what +20 does.",
+    "db": {
+      "section": "Train restriction",
+      "badge": "per DB FAQ",
+      "intro": "Summarised from Deutsche Bahn's FAQ. Deutsche Bahn's conditions and the text on your ticket are what counts.",
+      "link": "Open Deutsche Bahn's FAQ",
+      "tipTitle": "A long-distance ticket gets you the most",
+      "tipText": "Only with one may you take ICE and IC/EC trains again once the restriction is lifted. With a regional ticket you need an extra ticket for them – see below.",
+      "when": {
+        "q": "When is the train restriction lifted?",
+        "a": "When a delay of at least 20 minutes is expected at your destination, 60 minutes on international journeys. Also when your train is cancelled, your stop is skipped, you miss your connection or your train leaves earlier because of a timetable change."
+      },
+      "trains": {
+        "q": "Which trains may I take then?",
+        "a": "With a long-distance ticket, all ICE, IC/EC and regional trains. You choose the route, the destination stays the one on the ticket.\n\nA later connection is possible up to one year after the original day of travel, an earlier one on long-distance trains on the same day."
+      },
+      "regional": {
+        "q": "And with a regional ticket?",
+        "a": "Then you may only take other regional trains. For IC/EC or ICE you need an extra ticket.\n\nYou can claim its cost back from the Servicecenter Fahrgastrechte – except for heavily discounted tickets such as the Deutschland-Ticket or Länder-Tickets."
+      },
+      "certificate": {
+        "q": "Do I need a certificate?",
+        "a": "Not within Germany. If you want one, you can get it on the train, at a DB Reisezentrum or at DB Information.\n\nYour own evidence does no harm, though: a screenshot of the delay in DB Navigator or a photo of the departure board."
+      },
+      "money": {
+        "q": "Do I get money back as well?",
+        "a": "That is a separate matter: compensation for delays falls under passenger rights. +20 does not deal with it.",
+        "link": "Passenger rights at Deutsche Bahn"
+      }
+    },
+    "app": {
+      "section": "The app",
+      "intro": "How +20 handles your tickets.",
+      "planned": {
+        "q": "What does “Just in case” mean?",
+        "a": "The ticket is saved, but the train restriction has not been lifted yet. Once it is, choose “Change status” → “Lift train restriction” on the ticket. It then appears under “Open”."
+      },
+      "deadline": {
+        "q": "How long can I use a freed ticket?",
+        "a": "Up to one year after the original day of travel, according to Deutsche Bahn's FAQ. 30 days before, +20 marks the ticket yellow."
+      },
+      "evidence": {
+        "q": "Why proof?",
+        "a": "In case the conductor asks why you are on this train. On the ticket, tap “Add proof” and store a photo, screenshot or note."
+      },
+      "control": {
+        "q": "What do I show at a ticket check?",
+        "a": "Tap “Show” on the ticket. Control mode shows the original ticket with its barcode, turns the brightness up and keeps the screen on. The second page explains why the train restriction is lifted – compiled by +20, not a Deutsche Bahn document."
+      },
+      "data": {
+        "q": "Where does my data go?",
+        "a": "Only on your phone. No account, no cloud, and the app has no permission to access the internet. Links such as the one to Deutsche Bahn's FAQ open your browser."
+      },
+      "phone": {
+        "q": "New phone – now what?",
+        "a": "Export a backup in the settings (encrypted with your password) and import it on the new phone."
+      }
+    }
+  }
+}

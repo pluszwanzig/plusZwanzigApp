@@ -1,0 +1,45 @@
+# Restore on an "empty phone": first a wrong password (nothing changes), then the right one.
+# scripts/e2e.sh puts the backup file as BACKUP_FILE into Downloads first.
+appId: io.github.pluszwanzig.app
+name: Restore backup
+---
+- launchApp:
+    clearState: true
+# On smaller screens the setup buttons sit at or below the lower edge, partly behind the navigation bar,
+# where Maestro still counts them as visible. Wait until the screen is drawn, then scroll to the end.
+- extendedWaitUntil:
+    visible:
+      id: setup-later
+    timeout: 15000
+- scroll
+- tapOn:
+    id: setup-restore
+- tapOn:
+    id: restore-pick
+- runFlow:
+    file: pick-file.yaml
+    env:
+      FILE: ${BACKUP_FILE}
+- tapOn:
+    id: password
+- inputText: wrong-password
+# Enter in the password field starts the restore (like the button); "hideKeyboard" presses "back" and
+# can leave the screen when no keyboard is open.
+- pressKey: Enter
+- extendedWaitUntil:
+    visible:
+      id: restore-error
+    timeout: 30000
+- tapOn:
+    id: password
+- inputText: ${BACKUP_PASSWORD}
+- pressKey: Enter
+# "added: 1. … : 0." in either language
+- extendedWaitUntil:
+    visible:
+      id: restore-done
+      text: '.*: 1\. .*: 0\..*'
+    timeout: 30000
+- tapOn:
+    id: restore-to-tickets
+- assertVisible: '.*→.*'

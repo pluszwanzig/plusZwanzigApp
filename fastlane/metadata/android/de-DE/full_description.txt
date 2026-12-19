@@ -1,0 +1,12 @@
+<p>Hat dein Zug mindestens 20 Minuten Verspätung oder fällt er aus, hebt die Deutsche Bahn die Zugbindung auf: Dein Ticket gilt dann auch für andere Züge. +20 merkt sich solche Tickets, damit du sie später noch nutzt, statt sie zu vergessen.</p>
+<ul>
+<li>Ticket-PDF teilen oder auswählen: +20 liest Strecke, Reisetag, Zug und Gültigkeit aus Text und Barcode.</li>
+<li>Zugbindung als aufgehoben markieren, mit Grund, Datum und Verspätung.</li>
+<li>Belege sichern: Foto der Anzeigetafel, Screenshot aus dem DB Navigator oder eine Notiz.</li>
+<li>Fristen im Blick: nutzbar bis ein Jahr nach dem Reisetag, rechtzeitig vor Ablauf markiert.</li>
+<li>Kontrollmodus: das Original-PDF mit Barcode hell und bildschirmfüllend vorzeigen.</li>
+<li>Verschlüsseltes Backup für den Umzug aufs neue Handy.</li>
+</ul>
+<p>Datenschutz: Die App hat keine Internet-Berechtigung. Kein Konto, keine Werbung, kein Tracking. Alles bleibt auf deinem Gerät.</p>
+<p>+20 ist kein Angebot der Deutschen Bahn und steht in keiner Verbindung zu ihr. Ob die Zugbindung aufgehoben ist, regeln die Fahrgastrechte; die App hilft nur beim Merken.</p>
+<p>Die App gibt es auf Deutsch und Englisch.</p>

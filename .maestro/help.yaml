@@ -1,0 +1,41 @@
+# Help: opens from the ticket list and the settings, questions expand and collapse, "close" and Android's back
+# button lead back.
+appId: io.github.pluszwanzig.app
+name: Help
+---
+- launchApp
+- tapOn:
+    id: help-button
+- assertVisible:
+    id: help-tip
+- tapOn:
+    id: help-db.when
+- assertVisible:
+    id: help-db.when-answer
+- tapOn:
+    id: help-db.when
+- assertNotVisible:
+    id: help-db.when-answer
+- tapOn:
+    id: header-back
+- assertVisible:
+    id: tickets-screen
+- tapOn:
+    id: tab-settings
+- scrollUntilVisible:
+    element:
+      id: settings-help
+    centerElement: true
+- tapOn:
+    id: settings-help
+- scrollUntilVisible:
+    element:
+      id: help-app.data
+    centerElement: true
+- tapOn:
+    id: help-app.data
+- assertVisible:
+    id: help-app.data-answer
+- back
+- assertVisible:
+    id: settings-help

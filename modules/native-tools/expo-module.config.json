@@ -1,0 +1,9 @@
+{
+  "platforms": ["android", "apple"],
+  "apple": {
+    "modules": ["NativeToolsModule"]
+  },
+  "android": {
+    "modules": ["io.github.pluszwanzig.app.nativetools.NativeToolsModule"]
+  }
+}

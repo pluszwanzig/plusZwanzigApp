@@ -1,0 +1,523 @@
+{
+  "app": {
+    "name": "+20",
+    "quickActionShow": "Ticket vorzeigen"
+  },
+  "common": {
+    "back": "Zurück",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "done": "Fertig",
+    "yes": "ja",
+    "no": "nein",
+    "comingSoon": "Kommt in einer späteren Version.",
+    "dbError": "Die Datenbank konnte nicht geöffnet werden. Bitte starte die App neu.",
+    "crashTitle": "Ein Fehler ist aufgetreten.",
+    "crashText": "Ein Fehler in der App. Deine Tickets sind sicher gespeichert.",
+    "crashRetry": "Neu laden"
+  },
+  "tabs": {
+    "tickets": "Tickets",
+    "search": "Suche",
+    "settings": "Einstellungen"
+  },
+  "setup": {
+    "headline": "Tickets mit aufgehobener Zugbindung an einem Ort.",
+    "intro": "Für Bahntickets, deren Zugbindung aufgehoben wurde. +20 speichert das Ticket, deine Belege und die Frist, bis zu der du es nutzen kannst.",
+    "features": {
+      "tickets": {
+        "title": "Merkt sich freie Tickets",
+        "text": "Alles an einem Ort, vorzeigbar."
+      },
+      "proof": {
+        "title": "Sichert Belege",
+        "text": "Foto, Screenshot oder Notiz – falls die Zugbegleitung fragt."
+      },
+      "deadlines": {
+        "title": "Behält Fristen im Blick",
+        "text": "Zeigt, was bald abläuft."
+      },
+      "offline": {
+        "title": "Bleibt auf deinem Handy",
+        "text": "Kein Konto, kein Internet."
+      }
+    },
+    "start": "Erstes Ticket importieren",
+    "later": "Später",
+    "restore": "Neues Handy? Backup wiederherstellen"
+  },
+  "list": {
+    "title": "Deine Tickets",
+    "owed_zero": "Keine offenen Tickets.",
+    "owed_one": "1 offenes Ticket.",
+    "owed_other": "{count} offene Tickets.",
+    "empty": "Noch keine Tickets gespeichert.",
+    "sectionOpen": "Offen · Zugbindung aufgehoben",
+    "sectionPlanned": "Vorsorglich · Zugbindung noch nicht aufgehoben",
+    "days_one": "1 Tag",
+    "days_other": "{count} Tage",
+    "usableUntil": "Nutzbar bis {date}",
+    "usableUntilSoon": "Nutzbar bis {date}. Läuft bald ab.",
+    "printedExpired": "Laut Aufdruck seit {date} abgelaufen.",
+    "printedUntil": "Laut Aufdruck nur bis {date}",
+    "onTimeQuestion": "pünktlich?",
+    "lineDelay": "+{minutes} min",
+    "lineCancelled": "Ausfall",
+    "noPdfLine": "Ohne PDF – Vorzeigen nicht möglich.",
+    "archiveLink": "Archiv ansehen",
+    "addTicket": "+ Ticket hinzufügen",
+    "sectionDue": "Reisetag · heute",
+    "dueQuestion": "Zugbindung aufgehoben?",
+    "dueYes": "Ja, aufgehoben",
+    "dueNo": "Nein, gefahren",
+    "liftAction": "Zugbindung aufgehoben"
+  },
+  "detail": {
+    "subtitle": {
+      "planned": "Zugbindung noch nicht aufgehoben.",
+      "delay": "{train}: +{minutes} Minuten Verspätung.",
+      "cancelled": "{train} ist ausgefallen.",
+      "released": "Zugbindung aufgehoben. Du kannst einen anderen Zug nehmen.",
+      "redeemed": "Eingelöst.",
+      "expired": "Abgelaufen, nicht genutzt."
+    },
+    "released": "Zugbindung aufgehoben",
+    "releasedByUser": "Von dir gesetzt: {reason} am {date}.",
+    "undo": "Rückgängig",
+    "redeemedOn": "Eingelöst am {date}.",
+    "usableUntil": "Nutzbar bis",
+    "printedUntil": "Laut Aufdruck bis",
+    "deadlineSource": "Ein Jahr ab Reisetag, laut DB-FAQ zu den Fahrgastrechten.",
+    "plannedUsableHint": "Gilt erst, wenn die Zugbindung aufgehoben ist. Bis dahin zählt der Aufdruck.",
+    "train": "Zug",
+    "travelDate": "Reisetag",
+    "planned": "Geplant",
+    "offer": "Angebot",
+    "classShort": "{n}. Kl.",
+    "order": "Auftrag",
+    "evidenceCount_one": "1 Beleg gesichert",
+    "evidenceCount_other": "{count} Belege gesichert",
+    "addEvidence": "+ Beleg hinzufügen",
+    "evidenceReminder": {
+      "missing": {
+        "title": "Beleg fehlt noch",
+        "text": "Ein Screenshot aus dem DB Navigator oder ein Foto der Anzeigetafel hilft bei der Kontrolle."
+      },
+      "noImage": {
+        "title": "Noch kein Bild als Beleg",
+        "text": "Die Verspätung ist notiert. Ein Screenshot aus dem DB Navigator oder ein Foto der Anzeigetafel belegt sie auch bei der Kontrolle."
+      }
+    },
+    "removeEvidence": "Entfernen",
+    "evidenceMinutes": "+{n} min",
+    "evidenceCancelled": "Ausfall",
+    "show": "Vorzeigen",
+    "redeemed": "Eingelöst",
+    "changeStatus": "Status ändern",
+    "noPdf": {
+      "title": "Ohne PDF",
+      "text": "Vorzeigen geht nur mit dem Original-PDF der Bahn. Du kannst es jederzeit ergänzen.",
+      "add": "PDF ergänzen"
+    },
+    "status": {
+      "title": "Status ändern",
+      "release": "Zugbindung aufheben",
+      "releaseFrom": "Aufheben ist ab dem {date} möglich.",
+      "undoRelease": "Aufhebung zurücknehmen",
+      "undoRedeem": "Einlösung zurücknehmen"
+    },
+    "redeem": {
+      "title": "Wann bist du gefahren?",
+      "date": "Eingelöst am",
+      "confirm": "Als eingelöst markieren"
+    },
+    "delete": {
+      "journey": "Fahrt löschen",
+      "journeyTitle": "Fahrt wirklich löschen?",
+      "journeyText": "Ticket, Belege und Dateien werden endgültig aus +20 gelöscht. Deine Buchung bei der Bahn bleibt davon unberührt.",
+      "evidenceTitle": "Beleg entfernen?",
+      "evidenceText": "Der Beleg und seine Datei werden endgültig gelöscht.",
+      "confirm": "Endgültig löschen",
+      "error": "Löschen ist fehlgeschlagen."
+    },
+    "evidenceTime": "{date} · {time} Uhr",
+    "departs": "ab {time}",
+    "arrives": "an {time}"
+  },
+  "control": {
+    "ticketHeader": "Ticket 1/2",
+    "ticketOnlyHeader": "Ticket",
+    "proofLink": "Beweis",
+    "bring": "Bitte Ausweis und BahnCard {card} bereithalten.",
+    "bringNoCard": "Bitte Ausweis bereithalten.",
+    "brightness": "Helligkeit auf Maximum, der Bildschirm bleibt an.",
+    "proof": {
+      "header": "Beweis 2/2",
+      "ticketLink": "Ticket",
+      "title": "Zugbindung aufgehoben am {date}",
+      "disclaimer": "Eigene Zusammenstellung der App +20. Kein Dokument der Deutschen Bahn.",
+      "bookedTrain": "Gebuchter Zug",
+      "plannedArrival": "Geplante Ankunft",
+      "expectedArrival": "Erwartete Ankunft",
+      "reason": "Grund",
+      "quoteLabel": "Wortlaut auf dem Ticket",
+      "evidence": "Belege",
+      "printedValidUntil": "Laut Aufdruck gültig bis",
+      "usableUntil": "Nutzbar bis",
+      "deadlineSource": "Bis zu ein Jahr nach dem ursprünglichen Reisedatum (DB-FAQ Fahrgastrechte).",
+      "reasons": {
+        "delay20": "Verspätung ab 20 min am Ziel",
+        "cancelled": "Zugausfall",
+        "missedConnection": "Anschluss verpasst",
+        "earlyDeparture": "Verfrühte Abfahrt (Fahrplanänderung)",
+        "goodwill": "Kulanzregelung der DB",
+        "other": "Sonstiger Grund"
+      },
+      "evidenceKinds": {
+        "note": "Notiz",
+        "photo": "Foto",
+        "screenshot": "Bild"
+      }
+    }
+  },
+  "release": {
+    "title": "Zugbindung aufheben",
+    "subtitle": "Grund und Datum angeben.",
+    "reasonLabel": "Grund",
+    "reasons": {
+      "delay20": {
+        "title": "Verspätung ab 20 Minuten",
+        "text": "Am Ziel sind mindestens 20 Minuten Verspätung zu erwarten."
+      },
+      "cancelled": {
+        "title": "Zug fällt aus",
+        "text": "Der gebuchte Zug fährt nicht."
+      },
+      "missedConnection": {
+        "title": "Anschluss verpasst",
+        "text": "Ein Anschlusszug wurde nicht erreicht."
+      },
+      "earlyDeparture": {
+        "title": "Verfrühte Abfahrt",
+        "text": "Der Zug fährt wegen einer Fahrplanänderung früher."
+      },
+      "goodwill": {
+        "title": "Kulanz der DB",
+        "text": "Die DB hebt die Zugbindung aus Kulanz auf."
+      },
+      "other": {
+        "title": "Sonstiges",
+        "text": "Ein anderer Grund."
+      }
+    },
+    "because": {
+      "delay20": "Verspätung",
+      "cancelled": "Ausfall",
+      "missedConnection": "verpasstem Anschluss",
+      "earlyDeparture": "verfrühter Abfahrt",
+      "goodwill": "Kulanz",
+      "other": "Sonstigem"
+    },
+    "dateLabel": "Aufgehoben am",
+    "attachEvidence": "+ Beleg anhängen (hilfreich bei der Kontrolle)",
+    "submit": "Aufheben"
+  },
+  "evidence": {
+    "title": "Beleg hinzufügen",
+    "subtitle": "Foto, Screenshot oder Notiz zur Verspätung.",
+    "whatLabel": "Was hast du?",
+    "photo": {
+      "title": "Foto aufnehmen",
+      "text": "Anzeigetafel oder Aushang."
+    },
+    "image": {
+      "title": "Bild wählen",
+      "text": "Screenshot aus dem DB Navigator."
+    },
+    "attached": "Bild angehängt",
+    "remove": "Entfernen",
+    "note": "Notiz",
+    "notePlaceholder": "z. B. Inhalt der Durchsage",
+    "delayMinutes": "Verspätung in Minuten",
+    "cancelled": "Zug fällt ganz aus",
+    "timestampNote": "Datum und Uhrzeit setzt die App automatisch.",
+    "empty": "Ein Beleg braucht etwas: Foto, Bild, Notiz, Minuten oder Ausfall.",
+    "submit": "Beleg sichern",
+    "kinds": {
+      "note": "Notiz",
+      "photo": "Foto",
+      "screenshot": "Bild"
+    }
+  },
+  "import": {
+    "title": "Ticket hinzufügen",
+    "subtitle": "Wie möchtest du das Ticket hinzufügen?",
+    "pdf": {
+      "title": "PDF auswählen",
+      "badge": "Vorzeigbar",
+      "text": "Aus Mail oder Downloads. Nur mit dem PDF kannst du das Ticket später vorzeigen."
+    },
+    "manual": {
+      "title": "Abtippen",
+      "badge": "Nur Daten",
+      "text": "Auftragsnummer, Strecke und Datum selbst eingeben."
+    },
+    "shareHintLead": "Schneller:",
+    "shareHint": "Im Mailprogramm das Ticket-PDF antippen, Teilen wählen, +20 auswählen. Fertig.",
+    "reading": "PDF wird gelesen …",
+    "readError": "Das PDF ließ sich nicht lesen.",
+    "unsupportedFile": "Diese Datei wird nicht unterstützt. Bitte das Ticket-PDF teilen.",
+    "saveError": "Speichern ist fehlgeschlagen."
+  },
+  "review": {
+    "title": "Stimmt das so?",
+    "subtitle": "Daten aus dem Ticket-PDF.",
+    "manualSubtitle": "Gib die Daten des Tickets ein.",
+    "from": "Von",
+    "to": "Nach",
+    "travelDate": "Reisetag",
+    "train": "Zug",
+    "trainBound": "Zugbindung",
+    "offer": "Angebot",
+    "discount": "Rabatt",
+    "bahncard": "BahnCard {n}",
+    "price": "Preis",
+    "order": "Auftrag",
+    "printedValidity": "Gültig laut Aufdruck",
+    "stationNotFound": "Bahnhof nicht gefunden",
+    "stationNotFoundText": "„{name}“ steht nicht in unserer Liste. Gespeichert wird der Name trotzdem.",
+    "stationAmbiguous": "Bahnhof mehrdeutig",
+    "stationAmbiguousText": "„{name}“ passt auf {count} Bahnhöfe. Welcher war es?",
+    "consistent": "Barcode und Text stimmen überein",
+    "consistentText": "Die Angaben im Barcode passen zum Text des PDFs.",
+    "conflict": "Barcode und Text widersprechen sich",
+    "conflictText": "Bei {fields}. Gespeichert wird, was gedruckt ist. Bitte prüfen.",
+    "noBarcode": "Kein Barcode gelesen",
+    "noBarcodeText": "Die Daten stammen nur aus dem Text des PDFs.",
+    "layoutUnknown": "Layout nicht erkannt",
+    "layoutUnknownText": "Wir konnten nicht alles lesen. Trag den Rest bitte selbst ein.",
+    "duplicate": "Dieses Ticket ist schon da",
+    "duplicateText": "Auftrag {order} ist bereits gespeichert.",
+    "duplicateAttachText": "Auftrag {order} ist schon da, aber ohne PDF. Speichern ergänzt das PDF.",
+    "toExisting": "Zum Ticket",
+    "missingFields": "Bitte ausfüllen: {fields}",
+    "correct": "Felder korrigieren",
+    "addLeg": "+ Zug hinzufügen",
+    "removeLeg": "Zug entfernen",
+    "addLegNeedsDate": "Erst den Reisetag wählen, dann den Zug.",
+    "legTitle": "Zug {n}",
+    "save": "Ticket speichern",
+    "fields": {
+      "from": "Von",
+      "to": "Nach",
+      "travelDate": "Reisetag",
+      "validFrom": "Gültig ab",
+      "validUntil": "Gültig bis",
+      "train": "Zug",
+      "departure": "Abfahrt",
+      "arrival": "Ankunft",
+      "offer": "Angebot",
+      "travelClass": "Klasse",
+      "discount": "Rabatt",
+      "price": "Preis",
+      "orderNumber": "Auftrag",
+      "ticketCode": "Ticketcode",
+      "bookedAt": "Gebucht",
+      "via": "Via",
+      "travelerName": "Reisender"
+    },
+    "placeholders": {
+      "train": "z. B. IC 2206",
+      "price": "z. B. 27,99"
+    },
+    "validityRange": "{from} bis {until}",
+    "release": {
+      "question": "Zugbindung aufgehoben?",
+      "yes": "Ja, aufgehoben",
+      "yesText": "Wegen Verspätung, Ausfall oder verpasstem Anschluss.",
+      "no": "Nein, noch nicht",
+      "noTitle": "Zugbindung noch nicht aufgehoben",
+      "noText": "+20 ist für Tickets mit aufgehobener Zugbindung gedacht. Das Ticket wird unter „Vorsorglich“ gespeichert; die Aufhebung kannst du später eintragen.",
+      "noTextPast": "+20 ist für Tickets mit aufgehobener Zugbindung gedacht. Laut Aufdruck ist dieses Ticket bereits abgelaufen und wird im Archiv gespeichert. Die Aufhebung kannst du dort später eintragen.",
+      "delay": "Verspätung in Minuten",
+      "delayPlaceholder": "z. B. 45",
+      "missing": "Sag uns noch, ob die Zugbindung aufgehoben wurde.",
+      "invalidDelay": "Die Verspätung bitte in ganzen Minuten.",
+      "laterTitle": "Die Fahrt liegt noch vor dir.",
+      "later": "Wir legen das Ticket unter „Vorsorglich“ ab.",
+      "evidenceTip": "Tipp: Mach gleich einen Screenshot im DB Navigator oder ein Foto der Anzeigetafel. Nach dem Speichern hängst du ihn in der Ticketansicht als Beleg an.",
+      "help": "Was heißt das?"
+    }
+  },
+  "picker": {
+    "date": "Datum wählen",
+    "time": "Uhrzeit wählen",
+    "dateTime": "Datum und Uhrzeit wählen"
+  },
+  "search": {
+    "comingTitle": "Die Suche kommt noch.",
+    "comingText": "Bald findest du hier offline heraus, ob du für eine Strecke noch ein freies Ticket hast. Bis dahin hilft ein Blick in die Ticketliste.",
+    "tabComing": "Suche, kommt noch",
+    "title": "Offenes Ticket für eine Strecke",
+    "subtitle": "Funktioniert auch ohne Internet.",
+    "from": "Von",
+    "to": "Nach",
+    "placeholder": "Bahnhof",
+    "hits": "Treffer · {count}",
+    "noHits": "Kein offenes Ticket für genau diese Strecke.",
+    "hintsLabel": "Hinweise · ohne Gewähr",
+    "reverseTitle": "Andersherum gebucht",
+    "reverseText": "Die offene Fahrt geht von {from} nach {to}. Ob das Ticket auch in Gegenrichtung gilt, prüft +20 nicht."
+  },
+  "archive": {
+    "title": "Archiv",
+    "subtitle": "Eingelöste und abgelaufene Tickets.",
+    "empty": "Noch keine Tickets im Archiv.",
+    "sectionRedeemed": "Eingelöst",
+    "sectionExpired": "Abgelaufen · nicht genutzt",
+    "bookedFor": "gebucht für {date}",
+    "traveledOn": "Gefahren am {date}",
+    "traveledAsBooked": "Gefahren wie gebucht",
+    "onTime": "Pünktlich.",
+    "redeemedLater": "Zugbindung aufgehoben wegen {reason}. {days} Tage später eingelöst.",
+    "redeemedSameDay": "Zugbindung aufgehoben wegen {reason}. Gleich weitergefahren.",
+    "expiredOn": "Abgelaufen am {date}",
+    "expiredNote": "Innerhalb eines Jahres nicht genutzt.",
+    "expiredPlanned": "Nicht gefahren. Laut Aufdruck abgelaufen."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "subtitle": "Fristen, Sprache, Backup und Daten.",
+    "sectionDeadline": "Fristen",
+    "deadline": "Nutzbar",
+    "deadlineText": "1 Jahr nach dem Reisetag, laut DB-FAQ. Fest vorgegeben.",
+    "soon": "„Läuft bald ab“",
+    "soonText": "30 Tage vorher wird das Ticket in der Liste gelb markiert.",
+    "sectionLanguage": "Sprache · Language",
+    "language": {
+      "system": "Wie das Handy",
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "sectionBackup": "Backup",
+    "export": "Exportieren",
+    "import": "Importieren",
+    "backupNote": "Verschlüsselt mit deinem Passwort. Wohin die Datei geht, entscheidest du.",
+    "sectionData": "Daten",
+    "deleteAll": "Alle Tickets löschen",
+    "deleteAllTitle": "Wirklich alles löschen?",
+    "deleteAllText": "Alle Tickets, Belege und Dateien verschwinden endgültig. Einstellungen bleiben. Ohne Backup gibt es kein Zurück.",
+    "deleteAllDone": "Alles gelöscht.",
+    "licenses": "Lizenzen und Datenquellen",
+    "help": "Hilfe & FAQ"
+  },
+  "backup": {
+    "password": "Passwort",
+    "passwordRepeat": "Passwort wiederholen",
+    "passwordRule": "Mindestens {n} Zeichen.",
+    "passwordWarning": "Ohne das Passwort lässt sich das Backup nicht wiederherstellen. Es kann nicht zurückgesetzt werden.",
+    "passwordTooShort": "Mindestens {n} Zeichen, bitte.",
+    "passwordMismatch": "Die beiden Passwörter sind nicht gleich.",
+    "passwordShow": "Zeigen",
+    "passwordHide": "Verbergen",
+    "exportTitle": "Backup exportieren",
+    "exportSubtitle": "Alle Daten in einer Datei, verschlüsselt mit deinem Passwort.",
+    "exportStart": "Backup erstellen",
+    "exportBusy": "Verschlüssele …",
+    "exportDone": "Backup erstellt ({size}). Enthaltene Fahrten: {journeys}.",
+    "exportMissingFile": "Eine Datei fehlt auf dem Gerät. Backup abgebrochen.",
+    "exportError": "Das Backup hat nicht geklappt. Bitte noch einmal versuchen.",
+    "restoreTitle": "Backup importieren",
+    "restoreSubtitle": "Ergänzt, was fehlt. Überschreibt nichts.",
+    "restorePick": "Backup-Datei wählen",
+    "restoreOther": "Andere Datei wählen",
+    "restoreStart": "Wiederherstellen",
+    "restoreBusy": "Entschlüssele und prüfe …",
+    "restoreDone": "Fahrten neu übernommen: {added}. Schon vorhanden: {skipped}.",
+    "restoreDoneSettings": "Einstellungen aus dem Backup übernommen.",
+    "restoreWrongPassword": "Passwort falsch. Oder die Datei ist beschädigt. Nichts wurde verändert.",
+    "restoreForeign": "Das ist kein Backup von +20.",
+    "restoreCorrupt": "Die Datei ist beschädigt. Nichts wurde verändert.",
+    "restoreTooNew": "Dieses Backup stammt aus einer neueren Version von +20. Bitte erst die App aktualisieren.",
+    "restoreError": "Wiederherstellen hat nicht geklappt. Nichts wurde verändert.",
+    "toTickets": "Zu den Tickets"
+  },
+  "licenses": {
+    "title": "Lizenzen und Datenquellen",
+    "subtitle": "Verwendete Bibliotheken, Schriften und Daten.",
+    "data": "Daten",
+    "libraries": "Bibliotheken und Schriften"
+  },
+  "errors": {
+    "date-outside-validity": "Das Datum liegt außerhalb der Gültigkeit.",
+    "date-in-future": "Das Datum liegt in der Zukunft.",
+    "not-planned": "Das geht nur bei einer vorsorglich gespeicherten Fahrt.",
+    "not-released": "Die Zugbindung ist gar nicht aufgehoben.",
+    "not-redeemed": "Die Fahrt ist gar nicht eingelöst.",
+    "already-redeemed": "Schon eingelöst.",
+    "not-found": "Die Fahrt gibt es nicht mehr.",
+    "invalid-date": "Bitte ein gültiges Datum wählen."
+  },
+  "help": {
+    "open": "Hilfe & FAQ öffnen",
+    "title": "Hilfe & FAQ",
+    "subtitle": "Was die Bahn sagt – und was +20 macht.",
+    "db": {
+      "section": "Zugbindung",
+      "badge": "laut DB-FAQ",
+      "intro": "Zusammengefasst aus der FAQ der Deutschen Bahn. Verbindlich sind die Bedingungen der DB und der Text auf deinem Ticket.",
+      "link": "FAQ der Bahn öffnen",
+      "tipTitle": "Am meisten bringt ein Fernverkehrsticket",
+      "tipText": "Nur damit darfst du nach der Aufhebung wieder ICE und IC/EC nehmen. Mit einem Nahverkehrsticket brauchst du dafür ein Zusatzticket – siehe unten.",
+      "when": {
+        "q": "Wann ist die Zugbindung aufgehoben?",
+        "a": "Wenn am Zielort mindestens 20 Minuten Verspätung zu erwarten sind, bei internationalen Reisen 60 Minuten. Außerdem bei Zugausfall, wenn dein Halt ausfällt, wenn du den Anschluss verpasst oder wenn dein Zug wegen einer Fahrplanänderung früher abfährt."
+      },
+      "trains": {
+        "q": "Welche Züge darf ich dann nehmen?",
+        "a": "Mit einem Fernverkehrsticket alle ICE, IC/EC und Nahverkehrszüge. Die Route wählst du frei, das Ziel bleibt das auf dem Ticket.\n\nEine spätere Verbindung geht bis zu einem Jahr nach dem ursprünglichen Reisetag, eine frühere im Fernverkehr am selben Tag."
+      },
+      "regional": {
+        "q": "Und mit einem Nahverkehrsticket?",
+        "a": "Dann darfst du nur andere Nahverkehrszüge nehmen. Für IC/EC oder ICE brauchst du ein Zusatzticket.\n\nDie Kosten kannst du dir über das Servicecenter Fahrgastrechte erstatten lassen – außer bei stark ermäßigten Tickets wie dem Deutschland-Ticket oder Länder-Tickets."
+      },
+      "certificate": {
+        "q": "Brauche ich eine Bescheinigung?",
+        "a": "Innerhalb Deutschlands nicht. Auf Wunsch bekommst du eine im Zug, im Reisezentrum oder an der DB Information.\n\nEin eigener Beleg schadet trotzdem nicht: ein Screenshot der Verspätung im DB Navigator oder ein Foto der Anzeigetafel."
+      },
+      "money": {
+        "q": "Bekomme ich auch Geld zurück?",
+        "a": "Das ist eine eigene Sache: Entschädigung für Verspätungen regeln die Fahrgastrechte. Darum kümmert sich +20 nicht.",
+        "link": "Fahrgastrechte bei der Bahn"
+      }
+    },
+    "app": {
+      "section": "Die App",
+      "intro": "Wie +20 mit deinen Tickets umgeht.",
+      "planned": {
+        "q": "Was heißt „Vorsorglich“?",
+        "a": "Das Ticket ist gespeichert, aber die Zugbindung ist noch nicht aufgehoben. Wird sie es, wählst du beim Ticket „Status ändern“ → „Zugbindung aufheben“. Dann steht es unter „Offen“."
+      },
+      "deadline": {
+        "q": "Wie lange kann ich ein freies Ticket nutzen?",
+        "a": "Bis zu einem Jahr nach dem ursprünglichen Reisetag, so steht es in der FAQ der Bahn. 30 Tage vorher markiert +20 das Ticket gelb."
+      },
+      "evidence": {
+        "q": "Wozu Belege?",
+        "a": "Falls die Zugbegleitung fragt, warum du in diesem Zug sitzt. Beim Ticket tippst du auf „Beleg hinzufügen“ und legst Foto, Screenshot oder Notiz ab."
+      },
+      "control": {
+        "q": "Was zeige ich bei der Kontrolle?",
+        "a": "Tippe beim Ticket auf „Vorzeigen“. Der Kontrollmodus zeigt das Original-Ticket mit Barcode, dreht die Helligkeit hoch und lässt den Bildschirm an. Auf der zweiten Seite steht, warum die Zugbindung aufgehoben ist – eine eigene Zusammenstellung von +20, kein Dokument der Bahn."
+      },
+      "data": {
+        "q": "Wo landen meine Daten?",
+        "a": "Nur auf deinem Handy. Kein Konto, keine Cloud, und die App hat keine Berechtigung für den Internetzugriff. Links wie der zur FAQ der Bahn öffnen deinen Browser."
+      },
+      "phone": {
+        "q": "Neues Handy – und jetzt?",
+        "a": "In den Einstellungen ein Backup exportieren (verschlüsselt mit deinem Passwort) und auf dem neuen Handy importieren."
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+drizzle/
+packages/ticket-parser/src/barcode/fcb13.schema.json
+docs/
+spikes/
+fixtures/
+node_modules/
+package-lock.json
+assets/stations/
+assets/licenses/
+scripts/data/

@@ -1,0 +1,37 @@
+# Lift the train restriction and take it back. Needs an imported journey and a date within its validity
+# (scripts/e2e.sh sets the emulator clock to the day of travel for this).
+appId: io.github.pluszwanzig.app
+name: Lift restriction
+---
+- launchApp
+- tapOn: '.*→.*'
+- scrollUntilVisible:
+    element:
+      id: change-status
+    centerElement: true
+- tapOn:
+    id: change-status
+- tapOn:
+    id: action-release
+- tapOn:
+    id: reason-delay20
+- scrollUntilVisible:
+    element:
+      id: release-submit
+    centerElement: true
+- tapOn:
+    id: release-submit
+# The detail screen is still scrolled down; the "restriction lifted" card is at the top.
+- scrollUntilVisible:
+    element:
+      id: undo-release
+    centerElement: true
+    direction: UP
+    timeout: 10000
+- assertVisible:
+    id: released
+- tapOn:
+    id: undo-release
+- assertNotVisible:
+    id: released
+- back

@@ -1,0 +1,75 @@
+# On the day of travel: "train binding lifted?" → no. The list then asks on the day-of-travel card.
+# "What does that mean?" opens the help at the matching question.
+# First "yes, lifted" (lift screen), then on a fresh install "no, travelled" (goes to the archive).
+appId: io.github.pluszwanzig.app
+name: Import, day of travel
+---
+- runFlow:
+    file: import-steps.yaml
+- scrollUntilVisible:
+    element:
+      id: release-no
+    centerElement: true
+    timeout: 30000
+- tapOn:
+    id: release-help
+- assertVisible:
+    id: help-db.when-answer
+- back
+- assertVisible:
+    id: release-no
+- tapOn:
+    id: release-no
+- scrollUntilVisible:
+    element:
+      id: review-save
+    centerElement: true
+- tapOn:
+    id: review-save
+- extendedWaitUntil:
+    visible:
+      id: detail-screen
+    timeout: 10000
+- back
+- tapOn:
+    id: due-yes
+- tapOn:
+    id: reason-delay20
+- scrollUntilVisible:
+    element:
+      id: release-submit
+    centerElement: true
+- tapOn:
+    id: release-submit
+- assertVisible:
+    id: tickets-screen
+- assertNotVisible:
+    id: due-card
+- assertVisible: '.*→.*'
+
+# Second round: "no, travelled"
+- runFlow:
+    file: import-steps.yaml
+- scrollUntilVisible:
+    element:
+      id: release-no
+    centerElement: true
+    timeout: 30000
+- tapOn:
+    id: release-no
+- scrollUntilVisible:
+    element:
+      id: review-save
+    centerElement: true
+- tapOn:
+    id: review-save
+- extendedWaitUntil:
+    visible:
+      id: detail-screen
+    timeout: 10000
+- back
+- tapOn:
+    id: due-no
+- assertNotVisible:
+    id: due-card
+- assertNotVisible: '.*→.*'

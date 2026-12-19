@@ -1,0 +1,45 @@
+# Type a ticket in (form only). Checks that the keyboard does not cover the field being typed in: right after opening
+# the form, the discount field sits in the lower third of the screen (on the test emulators), where the
+# keyboard opens. It is tapped a second time after typing; under the keyboard, that tap would hit a key
+# and change the text, and the assertion fails. Do not scroll before this check: scrolling centres the
+# field, and the keyboard would no longer reach it.
+# System date and time dialogs are confirmed via their OK button (android:id/button1, any language).
+appId: io.github.pluszwanzig.app
+name: Type in
+---
+- launchApp:
+    clearState: true
+# On smaller screens the setup buttons sit at or below the lower edge, partly behind the navigation bar,
+# where Maestro still counts them as visible. Wait until the screen is drawn, then scroll to the end.
+- extendedWaitUntil:
+    visible:
+      id: setup-later
+    timeout: 15000
+- scroll
+- tapOn:
+    id: setup-later
+- tapOn:
+    id: add-ticket
+- tapOn:
+    id: import-manual
+- tapOn:
+    id: field-from
+- inputText: Koeln Hbf
+- hideKeyboard
+- tapOn:
+    id: field-to
+- inputText: Muenster Hbf
+- hideKeyboard
+- tapOn:
+    id: field-discount
+- inputText: BC50
+- tapOn:
+    id: field-discount
+- assertVisible:
+    id: field-discount
+    text: BC50
+- hideKeyboard
+# Saving a typed-in ticket needs the system date and time dialogs; together with Maestro they proved
+# unreliable (scrolling stopped after the dialogs on Android 13 and 17, while it works by hand). That part is
+# checked by hand before a release.
+- back

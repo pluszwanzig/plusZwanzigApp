@@ -1,0 +1,1215 @@
+{
+  "source": "UIC-barcode, asn-specs/uicRailTicketData_v1.3.5.asn (github.com/UnionInternationalCheminsdeFer/UIC-barcode)",
+  "license": "Apache-2.0 OR EUPL-1.2, Copyright Union Internationale des Chemins de fer",
+  "types": {
+    "UicRailTicketData": {
+      "k": "seq",
+      "fields": [
+        { "name": "issuingDetail", "type": { "k": "ref", "name": "IssuingData" } },
+        { "name": "travelerDetail", "type": { "k": "ref", "name": "TravelerData" }, "optional": true },
+        {
+          "name": "transportDocument",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "DocumentData" } },
+          "optional": true
+        },
+        { "name": "controlDetail", "type": { "k": "ref", "name": "ControlData" }, "optional": true },
+        {
+          "name": "extension",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "ExtensionData" } },
+          "optional": true
+        }
+      ],
+      "ext": true
+    },
+    "DocumentData": {
+      "k": "seq",
+      "fields": [
+        { "name": "token", "type": { "k": "ref", "name": "TokenType" }, "optional": true },
+        {
+          "name": "ticket",
+          "type": {
+            "k": "choice",
+            "alts": [
+              { "name": "reservation", "type": { "k": "ref", "name": "ReservationData" } },
+              {
+                "name": "carCarriageReservation",
+                "type": { "k": "ref", "name": "CarCarriageReservationData" }
+              },
+              { "name": "openTicket", "type": { "k": "ref", "name": "OpenTicketData" } },
+              { "name": "pass", "type": { "k": "ref", "name": "PassData" } },
+              { "name": "voucher", "type": { "k": "ref", "name": "VoucherData" } },
+              { "name": "customerCard", "type": { "k": "ref", "name": "CustomerCardData" } },
+              { "name": "counterMark", "type": { "k": "ref", "name": "CountermarkData" } },
+              { "name": "parkingGround", "type": { "k": "ref", "name": "ParkingGroundData" } },
+              { "name": "fipTicket", "type": { "k": "ref", "name": "FIPTicketData" } },
+              { "name": "stationPassage", "type": { "k": "ref", "name": "StationPassageData" } },
+              { "name": "extension", "type": { "k": "ref", "name": "ExtensionData" } },
+              { "name": "delayConfirmation", "type": { "k": "ref", "name": "DelayConfirmation" } }
+            ],
+            "ext": true
+          }
+        }
+      ],
+      "ext": true
+    },
+    "DelayConfirmation": {
+      "k": "seq",
+      "fields": [
+        { "name": "referenceIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "referenceNum", "type": { "k": "int" }, "optional": true },
+        { "name": "trainNum", "type": { "k": "int" }, "optional": true },
+        { "name": "trainIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "departureYear", "type": { "k": "int", "lb": 2016, "ub": 2269 }, "optional": true },
+        { "name": "departureDay", "type": { "k": "int", "lb": 1, "ub": 366 }, "optional": true },
+        { "name": "departureTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "departureUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        {
+          "name": "stationCodeTable",
+          "type": { "k": "ref", "name": "CodeTableType" },
+          "default": "stationUIC"
+        },
+        { "name": "stationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "stationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "delay", "type": { "k": "int", "lb": 1, "ub": 999 } },
+        { "name": "trainCancelled", "type": { "k": "bool" } },
+        {
+          "name": "confirmationType",
+          "type": { "k": "ref", "name": "ConfirmationType" },
+          "default": "travelerDelayConfirmation"
+        },
+        {
+          "name": "affectedTickets",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "TicketLinkType" } },
+          "optional": true
+        },
+        { "name": "infoText", "type": { "k": "utf8" }, "optional": true },
+        { "name": "extension", "type": { "k": "ref", "name": "ExtensionData" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "ConfirmationType": {
+      "k": "enum",
+      "items": ["trainDelayConfirmation", "travelerDelayConfirmation", "trainLinkedTicketDelay"],
+      "ext": true
+    },
+    "IssuingData": {
+      "k": "seq",
+      "fields": [
+        { "name": "securityProviderNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "securityProviderIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "issuerNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "issuerIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "issuingYear", "type": { "k": "int", "lb": 2016, "ub": 2269 } },
+        { "name": "issuingDay", "type": { "k": "int", "lb": 1, "ub": 366 } },
+        { "name": "issuingTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "issuerName", "type": { "k": "utf8" }, "optional": true },
+        { "name": "specimen", "type": { "k": "bool" } },
+        { "name": "securePaperTicket", "type": { "k": "bool" } },
+        { "name": "activated", "type": { "k": "bool" } },
+        { "name": "currency", "type": { "k": "ia5", "min": 3, "max": 3 }, "default": "EUR" },
+        { "name": "currencyFract", "type": { "k": "int", "lb": 1, "ub": 3 }, "default": 2 },
+        { "name": "issuerPNR", "type": { "k": "ia5" }, "optional": true },
+        { "name": "extension", "type": { "k": "ref", "name": "ExtensionData" }, "optional": true },
+        { "name": "issuedOnTrainNum", "type": { "k": "int" }, "optional": true },
+        { "name": "issuedOnTrainIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "issuedOnLine", "type": { "k": "int" }, "optional": true },
+        { "name": "pointOfSale", "type": { "k": "ref", "name": "GeoCoordinateType" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "ControlData": {
+      "k": "seq",
+      "fields": [
+        {
+          "name": "identificationByCardReference",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "CardReferenceType" } },
+          "optional": true
+        },
+        { "name": "identificationByIdCard", "type": { "k": "bool" } },
+        { "name": "identificationByPassportId", "type": { "k": "bool" } },
+        { "name": "identificationItem", "type": { "k": "int" }, "optional": true },
+        { "name": "passportValidationRequired", "type": { "k": "bool" } },
+        { "name": "onlineValidationRequired", "type": { "k": "bool" } },
+        {
+          "name": "randomDetailedValidationRequired",
+          "type": { "k": "int", "lb": 0, "ub": 99 },
+          "optional": true
+        },
+        { "name": "ageCheckRequired", "type": { "k": "bool" } },
+        { "name": "reductionCardCheckRequired", "type": { "k": "bool" } },
+        { "name": "infoText", "type": { "k": "utf8" }, "optional": true },
+        {
+          "name": "includedTickets",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "TicketLinkType" } },
+          "optional": true
+        },
+        { "name": "extension", "type": { "k": "ref", "name": "ExtensionData" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "TravelerData": {
+      "k": "seq",
+      "fields": [
+        {
+          "name": "traveler",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "TravelerType" } },
+          "optional": true
+        },
+        { "name": "preferredLanguage", "type": { "k": "ia5", "min": 2, "max": 2 }, "optional": true },
+        { "name": "groupName", "type": { "k": "utf8" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "ReservationData": {
+      "k": "seq",
+      "fields": [
+        { "name": "trainNum", "type": { "k": "int" }, "optional": true },
+        { "name": "trainIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "departureDate", "type": { "k": "int", "lb": -1, "ub": 370 }, "default": 0 },
+        { "name": "referenceIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "referenceNum", "type": { "k": "int" }, "optional": true },
+        { "name": "productOwnerNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "productOwnerIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "productIdNum", "type": { "k": "int", "lb": 0, "ub": 32000 }, "optional": true },
+        { "name": "productIdIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "serviceBrand", "type": { "k": "int", "lb": 0, "ub": 32000 }, "optional": true },
+        { "name": "serviceBrandAbrUTF8", "type": { "k": "utf8" }, "optional": true },
+        { "name": "serviceBrandNameUTF8", "type": { "k": "utf8" }, "optional": true },
+        { "name": "service", "type": { "k": "ref", "name": "ServiceType" }, "default": "seat" },
+        {
+          "name": "stationCodeTable",
+          "type": { "k": "ref", "name": "CodeTableType" },
+          "default": "stationUICReservation"
+        },
+        { "name": "fromStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "fromStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "toStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "toStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "fromStationNameUTF8", "type": { "k": "utf8" }, "optional": true },
+        { "name": "toStationNameUTF8", "type": { "k": "utf8" }, "optional": true },
+        { "name": "departureTime", "type": { "k": "int", "lb": 0, "ub": 1440 } },
+        { "name": "departureUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        { "name": "arrivalDate", "type": { "k": "int", "lb": 0, "ub": 20 }, "default": 0 },
+        { "name": "arrivalTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "arrivalUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        {
+          "name": "carrierNum",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        { "name": "carrierIA5", "type": { "k": "seqof", "of": { "k": "ia5" } }, "optional": true },
+        { "name": "classCode", "type": { "k": "ref", "name": "TravelClassType" }, "default": "second" },
+        { "name": "serviceLevel", "type": { "k": "ia5", "min": 1, "max": 2 }, "optional": true },
+        { "name": "places", "type": { "k": "ref", "name": "PlacesType" }, "optional": true },
+        { "name": "additionalPlaces", "type": { "k": "ref", "name": "PlacesType" }, "optional": true },
+        { "name": "bicyclePlaces", "type": { "k": "ref", "name": "PlacesType" }, "optional": true },
+        {
+          "name": "compartmentDetails",
+          "type": { "k": "ref", "name": "CompartmentDetailsType" },
+          "optional": true
+        },
+        { "name": "numberOfOverbooked", "type": { "k": "int", "lb": 0, "ub": 200 }, "default": 0 },
+        {
+          "name": "berth",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "BerthDetailData" } },
+          "optional": true
+        },
+        {
+          "name": "tariff",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "TariffType" } },
+          "optional": true
+        },
+        { "name": "priceType", "type": { "k": "ref", "name": "PriceTypeType" }, "default": "travelPrice" },
+        { "name": "price", "type": { "k": "int" }, "optional": true },
+        {
+          "name": "vatDetail",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "VatDetailType" } },
+          "optional": true
+        },
+        { "name": "typeOfSupplement", "type": { "k": "int", "lb": 0, "ub": 9 }, "default": 0 },
+        { "name": "numberOfSupplements", "type": { "k": "int", "lb": 0, "ub": 200 }, "default": 0 },
+        { "name": "luggage", "type": { "k": "ref", "name": "LuggageRestrictionType" }, "optional": true },
+        { "name": "infoText", "type": { "k": "utf8" }, "optional": true },
+        { "name": "extension", "type": { "k": "ref", "name": "ExtensionData" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "VatDetailType": {
+      "k": "seq",
+      "fields": [
+        { "name": "country", "type": { "k": "int", "lb": 1, "ub": 999 } },
+        { "name": "percentage", "type": { "k": "int", "lb": 0, "ub": 999 } },
+        { "name": "amount", "type": { "k": "int" }, "optional": true },
+        { "name": "vatId", "type": { "k": "ia5" }, "optional": true }
+      ],
+      "ext": false
+    },
+    "CarCarriageReservationData": {
+      "k": "seq",
+      "fields": [
+        { "name": "trainNum", "type": { "k": "int" }, "optional": true },
+        { "name": "trainIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "beginLoadingDate", "type": { "k": "int", "lb": -1, "ub": 370 }, "default": 0 },
+        { "name": "beginLoadingTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "endLoadingTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "loadingUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        { "name": "referenceIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "referenceNum", "type": { "k": "int" }, "optional": true },
+        { "name": "productOwnerNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "productOwnerIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "productIdNum", "type": { "k": "int", "lb": 0, "ub": 32000 }, "optional": true },
+        { "name": "productIdIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "serviceBrand", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "serviceBrandAbrUTF8", "type": { "k": "utf8" }, "optional": true },
+        { "name": "serviceBrandNameUTF8", "type": { "k": "utf8" }, "optional": true },
+        {
+          "name": "stationCodeTable",
+          "type": { "k": "ref", "name": "CodeTableType" },
+          "default": "stationUICReservation"
+        },
+        { "name": "fromStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "fromStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "toStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "toStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "fromStationNameUTF8", "type": { "k": "utf8" }, "optional": true },
+        { "name": "toStationNameUTF8", "type": { "k": "utf8" }, "optional": true },
+        { "name": "coach", "type": { "k": "ia5" }, "optional": true },
+        { "name": "place", "type": { "k": "ia5" }, "optional": true },
+        {
+          "name": "compartmentDetails",
+          "type": { "k": "ref", "name": "CompartmentDetailsType" },
+          "optional": true
+        },
+        { "name": "numberPlate", "type": { "k": "ia5" } },
+        { "name": "trailerPlate", "type": { "k": "ia5" }, "optional": true },
+        { "name": "carCategory", "type": { "k": "int", "lb": 0, "ub": 9 } },
+        { "name": "boatCategory", "type": { "k": "int", "lb": 0, "ub": 6 }, "optional": true },
+        { "name": "textileRoof", "type": { "k": "bool" } },
+        { "name": "roofRackType", "type": { "k": "ref", "name": "RoofRackType" }, "default": "norack" },
+        { "name": "roofRackHeight", "type": { "k": "int", "lb": 0, "ub": 99 }, "optional": true },
+        { "name": "attachedBoats", "type": { "k": "int", "lb": 0, "ub": 2 }, "optional": true },
+        { "name": "attachedBicycles", "type": { "k": "int", "lb": 0, "ub": 4 }, "optional": true },
+        { "name": "attachedSurfboards", "type": { "k": "int", "lb": 0, "ub": 5 }, "optional": true },
+        { "name": "loadingListEntry", "type": { "k": "int", "lb": 0, "ub": 999 }, "optional": true },
+        { "name": "loadingDeck", "type": { "k": "ref", "name": "LoadingDeckType" }, "default": "upper" },
+        {
+          "name": "carrierNum",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        { "name": "carrierIA5", "type": { "k": "seqof", "of": { "k": "ia5" } }, "optional": true },
+        { "name": "tariff", "type": { "k": "ref", "name": "TariffType" } },
+        { "name": "priceType", "type": { "k": "ref", "name": "PriceTypeType" }, "default": "travelPrice" },
+        { "name": "price", "type": { "k": "int" }, "optional": true },
+        {
+          "name": "vatDetail",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "VatDetailType" } },
+          "optional": true
+        },
+        { "name": "infoText", "type": { "k": "utf8" }, "optional": true },
+        { "name": "extension", "type": { "k": "ref", "name": "ExtensionData" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "OpenTicketData": {
+      "k": "seq",
+      "fields": [
+        { "name": "referenceNum", "type": { "k": "int" }, "optional": true },
+        { "name": "referenceIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "productOwnerNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "productOwnerIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "productIdNum", "type": { "k": "int", "lb": 0, "ub": 32000 }, "optional": true },
+        { "name": "productIdIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "extIssuerId", "type": { "k": "int" }, "optional": true },
+        { "name": "issuerAuthorizationId", "type": { "k": "int" }, "optional": true },
+        { "name": "returnIncluded", "type": { "k": "bool" } },
+        {
+          "name": "stationCodeTable",
+          "type": { "k": "ref", "name": "CodeTableType" },
+          "default": "stationUIC"
+        },
+        { "name": "fromStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "fromStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "toStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "toStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "fromStationNameUTF8", "type": { "k": "utf8" }, "optional": true },
+        { "name": "toStationNameUTF8", "type": { "k": "utf8" }, "optional": true },
+        { "name": "validRegionDesc", "type": { "k": "utf8" }, "optional": true },
+        {
+          "name": "validRegion",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "RegionalValidityType" } },
+          "optional": true
+        },
+        {
+          "name": "returnDescription",
+          "type": { "k": "ref", "name": "ReturnRouteDescriptionType" },
+          "optional": true
+        },
+        { "name": "validFromDay", "type": { "k": "int", "lb": -1, "ub": 700 }, "default": 0 },
+        { "name": "validFromTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "validFromUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        { "name": "validUntilDay", "type": { "k": "int", "lb": 0, "ub": 370 }, "default": 0 },
+        { "name": "validUntilTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "validUntilUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        {
+          "name": "activatedDay",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 0, "ub": 370 } },
+          "optional": true
+        },
+        { "name": "classCode", "type": { "k": "ref", "name": "TravelClassType" }, "default": "second" },
+        { "name": "serviceLevel", "type": { "k": "ia5", "min": 1, "max": 2 }, "optional": true },
+        {
+          "name": "carrierNum",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        { "name": "carrierIA5", "type": { "k": "seqof", "of": { "k": "ia5" } }, "optional": true },
+        {
+          "name": "includedServiceBrands",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        {
+          "name": "excludedServiceBrands",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        {
+          "name": "tariffs",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "TariffType" } },
+          "optional": true
+        },
+        { "name": "price", "type": { "k": "int" }, "optional": true },
+        {
+          "name": "vatDetail",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "VatDetailType" } },
+          "optional": true
+        },
+        { "name": "infoText", "type": { "k": "utf8" }, "optional": true },
+        {
+          "name": "includedAddOns",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "IncludedOpenTicketType" } },
+          "optional": true
+        },
+        { "name": "luggage", "type": { "k": "ref", "name": "LuggageRestrictionType" }, "optional": true },
+        { "name": "extension", "type": { "k": "ref", "name": "ExtensionData" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "PassData": {
+      "k": "seq",
+      "fields": [
+        { "name": "referenceNum", "type": { "k": "int" }, "optional": true },
+        { "name": "referenceIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "productOwnerNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "productOwnerIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "productIdNum", "type": { "k": "int", "lb": 0, "ub": 32000 }, "optional": true },
+        { "name": "productIdIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "passType", "type": { "k": "int", "lb": 1, "ub": 250 }, "optional": true },
+        { "name": "passDescription", "type": { "k": "utf8" }, "optional": true },
+        { "name": "classCode", "type": { "k": "ref", "name": "TravelClassType" }, "default": "second" },
+        { "name": "validFromDay", "type": { "k": "int", "lb": -1, "ub": 700 }, "default": 0 },
+        { "name": "validFromTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "validFromUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        { "name": "validUntilDay", "type": { "k": "int", "lb": 0, "ub": 370 }, "default": 0 },
+        { "name": "validUntilTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "validUntilUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        {
+          "name": "validityPeriodDetails",
+          "type": { "k": "ref", "name": "ValidityPeriodDetailType" },
+          "optional": true
+        },
+        { "name": "numberOfValidityDays", "type": { "k": "int", "lb": 0, "ub": 370 }, "optional": true },
+        { "name": "numberOfPossibleTrips", "type": { "k": "int", "lb": 1, "ub": 250 }, "optional": true },
+        { "name": "numberOfDaysOfTravel", "type": { "k": "int", "lb": 1, "ub": 250 }, "optional": true },
+        {
+          "name": "activatedDay",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 0, "ub": 370 } },
+          "optional": true
+        },
+        {
+          "name": "countries",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 250 } },
+          "optional": true
+        },
+        {
+          "name": "includedCarrierNum",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        { "name": "includedCarrierIA5", "type": { "k": "seqof", "of": { "k": "ia5" } }, "optional": true },
+        {
+          "name": "excludedCarrierNum",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        { "name": "excludedCarrierIA5", "type": { "k": "seqof", "of": { "k": "ia5" } }, "optional": true },
+        {
+          "name": "includedServiceBrands",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        {
+          "name": "excludedServiceBrands",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        {
+          "name": "validRegion",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "RegionalValidityType" } },
+          "optional": true
+        },
+        {
+          "name": "tariffs",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "TariffType" } },
+          "optional": true
+        },
+        { "name": "price", "type": { "k": "int" }, "optional": true },
+        {
+          "name": "vatDetail",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "VatDetailType" } },
+          "optional": true
+        },
+        { "name": "infoText", "type": { "k": "utf8" }, "optional": true },
+        { "name": "extension", "type": { "k": "ref", "name": "ExtensionData" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "ValidityPeriodDetailType": {
+      "k": "seq",
+      "fields": [
+        {
+          "name": "validityPeriod",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "ValidityPeriodType" } },
+          "optional": true
+        },
+        {
+          "name": "excludedTimeRange",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "TimeRangeType" } },
+          "optional": true
+        }
+      ],
+      "ext": false
+    },
+    "ValidityPeriodType": {
+      "k": "seq",
+      "fields": [
+        { "name": "validFromDay", "type": { "k": "int", "lb": -1, "ub": 700 }, "default": 0 },
+        { "name": "validFromTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "validFromUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        { "name": "validUntilDay", "type": { "k": "int", "lb": 0, "ub": 370 }, "default": 0 },
+        { "name": "validUntilTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "validUntilUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true }
+      ],
+      "ext": false
+    },
+    "TimeRangeType": {
+      "k": "seq",
+      "fields": [
+        { "name": "fromTime", "type": { "k": "int", "lb": 0, "ub": 1440 } },
+        { "name": "untilTime", "type": { "k": "int", "lb": 0, "ub": 1440 } }
+      ],
+      "ext": false
+    },
+    "VoucherData": {
+      "k": "seq",
+      "fields": [
+        { "name": "referenceIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "referenceNum", "type": { "k": "int" }, "optional": true },
+        { "name": "productOwnerNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "productOwnerIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "productIdNum", "type": { "k": "int", "lb": 0, "ub": 32000 }, "optional": true },
+        { "name": "productIdIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "validFromYear", "type": { "k": "int", "lb": 2016, "ub": 2269 } },
+        { "name": "validFromDay", "type": { "k": "int", "lb": 0, "ub": 370 } },
+        { "name": "validUntilYear", "type": { "k": "int", "lb": 2016, "ub": 2269 } },
+        { "name": "validUntilDay", "type": { "k": "int", "lb": 0, "ub": 370 } },
+        { "name": "value", "type": { "k": "int" }, "default": 0 },
+        { "name": "type", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "infoText", "type": { "k": "utf8" }, "optional": true },
+        { "name": "extension", "type": { "k": "ref", "name": "ExtensionData" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "FIPTicketData": {
+      "k": "seq",
+      "fields": [
+        { "name": "referenceIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "referenceNum", "type": { "k": "int" }, "optional": true },
+        { "name": "productOwnerNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "productOwnerIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "productIdNum", "type": { "k": "int", "lb": 0, "ub": 32000 }, "optional": true },
+        { "name": "productIdIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "validFromDay", "type": { "k": "int", "lb": -1, "ub": 700 }, "default": 0 },
+        { "name": "validUntilDay", "type": { "k": "int", "lb": 0, "ub": 370 }, "default": 0 },
+        {
+          "name": "activatedDay",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 0, "ub": 370 } },
+          "optional": true
+        },
+        {
+          "name": "carrierNum",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        { "name": "carrierIA5", "type": { "k": "seqof", "of": { "k": "ia5" } }, "optional": true },
+        { "name": "numberOfTravelDays", "type": { "k": "int", "lb": 1, "ub": 200 } },
+        { "name": "includesSupplements", "type": { "k": "bool" } },
+        { "name": "classCode", "type": { "k": "ref", "name": "TravelClassType" }, "default": "second" },
+        { "name": "extension", "type": { "k": "ref", "name": "ExtensionData" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "StationPassageData": {
+      "k": "seq",
+      "fields": [
+        { "name": "referenceIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "referenceNum", "type": { "k": "int" }, "optional": true },
+        { "name": "productOwnerNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "productOwnerIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "productIdNum", "type": { "k": "int", "lb": 0, "ub": 32000 }, "optional": true },
+        { "name": "productIdIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "productName", "type": { "k": "utf8" }, "optional": true },
+        {
+          "name": "stationCodeTable",
+          "type": { "k": "ref", "name": "CodeTableType" },
+          "default": "stationUIC"
+        },
+        { "name": "stationNum", "type": { "k": "seqof", "of": { "k": "int" } }, "optional": true },
+        { "name": "stationIA5", "type": { "k": "seqof", "of": { "k": "ia5" } }, "optional": true },
+        { "name": "stationNameUTF8", "type": { "k": "seqof", "of": { "k": "utf8" } }, "optional": true },
+        { "name": "areaCodeNum", "type": { "k": "seqof", "of": { "k": "int" } }, "optional": true },
+        { "name": "areaCodeIA5", "type": { "k": "seqof", "of": { "k": "ia5" } }, "optional": true },
+        { "name": "areaNameUTF8", "type": { "k": "seqof", "of": { "k": "utf8" } }, "optional": true },
+        { "name": "validFromDay", "type": { "k": "int", "lb": -1, "ub": 700 } },
+        { "name": "validFromTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "validFromUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        { "name": "validUntilDay", "type": { "k": "int", "lb": 0, "ub": 370 }, "default": 0 },
+        { "name": "validUntilTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "validUntilUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        { "name": "numberOfDaysValid", "type": { "k": "int" }, "optional": true },
+        { "name": "extension", "type": { "k": "ref", "name": "ExtensionData" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "CustomerCardData": {
+      "k": "seq",
+      "fields": [
+        { "name": "customer", "type": { "k": "ref", "name": "TravelerType" }, "optional": true },
+        { "name": "cardIdIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "cardIdNum", "type": { "k": "int" }, "optional": true },
+        { "name": "validFromYear", "type": { "k": "int", "lb": 2016, "ub": 2269 } },
+        { "name": "validFromDay", "type": { "k": "int", "lb": 0, "ub": 370 }, "optional": true },
+        { "name": "validUntilYear", "type": { "k": "int", "lb": 0, "ub": 250 }, "default": 0 },
+        { "name": "validUntilDay", "type": { "k": "int", "lb": 0, "ub": 370 }, "optional": true },
+        { "name": "classCode", "type": { "k": "ref", "name": "TravelClassType" }, "optional": true },
+        { "name": "cardType", "type": { "k": "int", "lb": 1, "ub": 1000 }, "optional": true },
+        { "name": "cardTypeDescr", "type": { "k": "utf8" }, "optional": true },
+        { "name": "customerStatus", "type": { "k": "int" }, "optional": true },
+        { "name": "customerStatusDescr", "type": { "k": "ia5" }, "optional": true },
+        { "name": "includedServices", "type": { "k": "seqof", "of": { "k": "int" } }, "optional": true },
+        { "name": "extension", "type": { "k": "ref", "name": "ExtensionData" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "ParkingGroundData": {
+      "k": "seq",
+      "fields": [
+        { "name": "referenceIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "referenceNum", "type": { "k": "int" }, "optional": true },
+        { "name": "parkingGroundId", "type": { "k": "ia5" } },
+        { "name": "fromParkingDate", "type": { "k": "int", "lb": -1, "ub": 370 } },
+        { "name": "untilParkingDate", "type": { "k": "int", "lb": 0, "ub": 370 }, "default": 0 },
+        { "name": "productOwnerNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "productOwnerIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "productIdNum", "type": { "k": "int", "lb": 0, "ub": 32000 }, "optional": true },
+        { "name": "productIdIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "accessCode", "type": { "k": "ia5" }, "optional": true },
+        { "name": "location", "type": { "k": "utf8" } },
+        {
+          "name": "stationCodeTable",
+          "type": { "k": "ref", "name": "CodeTableType" },
+          "default": "stationUIC"
+        },
+        { "name": "stationNum", "type": { "k": "int" }, "optional": true },
+        { "name": "stationIA5", "type": { "k": "utf8" }, "optional": true },
+        { "name": "specialInformation", "type": { "k": "utf8" }, "optional": true },
+        { "name": "entryTrack", "type": { "k": "utf8" }, "optional": true },
+        { "name": "numberPlate", "type": { "k": "ia5" }, "optional": true },
+        { "name": "price", "type": { "k": "int" }, "optional": true },
+        {
+          "name": "vatDetail",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "VatDetailType" } },
+          "optional": true
+        },
+        { "name": "extension", "type": { "k": "ref", "name": "ExtensionData" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "CountermarkData": {
+      "k": "seq",
+      "fields": [
+        { "name": "referenceIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "referenceNum", "type": { "k": "int" }, "optional": true },
+        { "name": "productOwnerNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "productOwnerIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "productIdNum", "type": { "k": "int", "lb": 0, "ub": 32000 }, "optional": true },
+        { "name": "productIdIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "ticketReferenceIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "ticketReferenceNum", "type": { "k": "int" }, "optional": true },
+        { "name": "numberOfCountermark", "type": { "k": "int", "lb": 1, "ub": 200 } },
+        { "name": "totalOfCountermarks", "type": { "k": "int", "lb": 1, "ub": 200 } },
+        { "name": "groupName", "type": { "k": "utf8" } },
+        {
+          "name": "stationCodeTable",
+          "type": { "k": "ref", "name": "CodeTableType" },
+          "default": "stationUIC"
+        },
+        { "name": "fromStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "fromStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "toStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "toStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "fromStationNameUTF8", "type": { "k": "utf8" }, "optional": true },
+        { "name": "toStationNameUTF8", "type": { "k": "utf8" }, "optional": true },
+        { "name": "validRegionDesc", "type": { "k": "utf8" }, "optional": true },
+        {
+          "name": "validRegion",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "RegionalValidityType" } },
+          "optional": true
+        },
+        { "name": "returnIncluded", "type": { "k": "bool" } },
+        {
+          "name": "returnDescription",
+          "type": { "k": "ref", "name": "ReturnRouteDescriptionType" },
+          "optional": true
+        },
+        { "name": "validFromDay", "type": { "k": "int", "lb": -1, "ub": 700 }, "default": 0 },
+        { "name": "validFromTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "validFromUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        { "name": "validUntilDay", "type": { "k": "int", "lb": 0, "ub": 370 }, "default": 0 },
+        { "name": "validUntilTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "validUntilUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        { "name": "classCode", "type": { "k": "ref", "name": "TravelClassType" }, "default": "second" },
+        {
+          "name": "carrierNum",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        { "name": "carrierIA5", "type": { "k": "seqof", "of": { "k": "ia5" } }, "optional": true },
+        {
+          "name": "includedServiceBrands",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        {
+          "name": "excludedServiceBrands",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        { "name": "infoText", "type": { "k": "utf8" }, "optional": true },
+        { "name": "extension", "type": { "k": "ref", "name": "ExtensionData" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "ExtensionData": {
+      "k": "seq",
+      "fields": [
+        { "name": "extensionId", "type": { "k": "ia5" } },
+        { "name": "extensionData", "type": { "k": "octets" } }
+      ],
+      "ext": false
+    },
+    "IncludedOpenTicketType": {
+      "k": "seq",
+      "fields": [
+        { "name": "productOwnerNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "productOwnerIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "productIdNum", "type": { "k": "int", "lb": 0, "ub": 32000 }, "optional": true },
+        { "name": "productIdIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "externalIssuerId", "type": { "k": "int" }, "optional": true },
+        { "name": "issuerAuthorizationId", "type": { "k": "int" }, "optional": true },
+        {
+          "name": "stationCodeTable",
+          "type": { "k": "ref", "name": "CodeTableType" },
+          "default": "stationUIC"
+        },
+        {
+          "name": "validRegion",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "RegionalValidityType" } },
+          "optional": true
+        },
+        { "name": "validFromDay", "type": { "k": "int", "lb": -1, "ub": 700 }, "default": 0 },
+        { "name": "validFromTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "validFromUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        { "name": "validUntilDay", "type": { "k": "int", "lb": 0, "ub": 370 }, "default": 0 },
+        { "name": "validUntilTime", "type": { "k": "int", "lb": 0, "ub": 1440 }, "optional": true },
+        { "name": "validUntilUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        { "name": "classCode", "type": { "k": "ref", "name": "TravelClassType" }, "optional": true },
+        { "name": "serviceLevel", "type": { "k": "ia5", "min": 1, "max": 2 }, "optional": true },
+        {
+          "name": "carrierNum",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        { "name": "carrierIA5", "type": { "k": "seqof", "of": { "k": "ia5" } }, "optional": true },
+        {
+          "name": "includedServiceBrands",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        {
+          "name": "excludedServiceBrands",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        {
+          "name": "tariffs",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "TariffType" } },
+          "optional": true
+        },
+        { "name": "infoText", "type": { "k": "utf8" }, "optional": true },
+        { "name": "extension", "type": { "k": "ref", "name": "ExtensionData" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "TariffType": {
+      "k": "seq",
+      "fields": [
+        { "name": "numberOfPassengers", "type": { "k": "int", "lb": 1, "ub": 200 }, "default": 1 },
+        { "name": "passengerType", "type": { "k": "ref", "name": "PassengerType" }, "optional": true },
+        { "name": "ageBelow", "type": { "k": "int", "lb": 1, "ub": 64 }, "optional": true },
+        { "name": "ageAbove", "type": { "k": "int", "lb": 1, "ub": 128 }, "optional": true },
+        {
+          "name": "travelerid",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 0, "ub": 254 } },
+          "optional": true
+        },
+        { "name": "restrictedToCountryOfResidence", "type": { "k": "bool" } },
+        {
+          "name": "restrictedToRouteSection",
+          "type": { "k": "ref", "name": "RouteSectionType" },
+          "optional": true
+        },
+        { "name": "seriesDataDetails", "type": { "k": "ref", "name": "SeriesDetailType" }, "optional": true },
+        { "name": "tariffIdNum", "type": { "k": "int" }, "optional": true },
+        { "name": "tariffIdIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "tariffDesc", "type": { "k": "utf8" }, "optional": true },
+        {
+          "name": "reductionCard",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "CardReferenceType" } },
+          "optional": true
+        }
+      ],
+      "ext": true
+    },
+    "SeriesDetailType": {
+      "k": "seq",
+      "fields": [
+        { "name": "supplyingCarrier", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "offerIdentification", "type": { "k": "int", "lb": 1, "ub": 99 }, "optional": true },
+        { "name": "series", "type": { "k": "int" }, "optional": true }
+      ],
+      "ext": false
+    },
+    "RouteSectionType": {
+      "k": "seq",
+      "fields": [
+        {
+          "name": "stationCodeTable",
+          "type": { "k": "ref", "name": "CodeTableType" },
+          "default": "stationUIC"
+        },
+        { "name": "fromStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "fromStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "toStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "toStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "fromStationNameUTF8", "type": { "k": "utf8" }, "optional": true },
+        { "name": "toStationNameUTF8", "type": { "k": "utf8" }, "optional": true }
+      ],
+      "ext": false
+    },
+    "CardReferenceType": {
+      "k": "seq",
+      "fields": [
+        { "name": "cardIssuerNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "cardIssuerIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "cardIdNum", "type": { "k": "int" }, "optional": true },
+        { "name": "cardIdIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "cardName", "type": { "k": "utf8" }, "optional": true },
+        { "name": "cardType", "type": { "k": "int" }, "optional": true },
+        { "name": "leadingCardIdNum", "type": { "k": "int" }, "optional": true },
+        { "name": "leadingCardIdIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "trailingCardIdNum", "type": { "k": "int" }, "optional": true },
+        { "name": "trailingCardIdIA5", "type": { "k": "ia5" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "TravelerType": {
+      "k": "seq",
+      "fields": [
+        { "name": "firstName", "type": { "k": "utf8" }, "optional": true },
+        { "name": "secondName", "type": { "k": "utf8" }, "optional": true },
+        { "name": "lastName", "type": { "k": "utf8" }, "optional": true },
+        { "name": "idCard", "type": { "k": "ia5" }, "optional": true },
+        { "name": "passportId", "type": { "k": "ia5" }, "optional": true },
+        { "name": "title", "type": { "k": "ia5", "min": 1, "max": 3 }, "optional": true },
+        { "name": "gender", "type": { "k": "ref", "name": "GenderType" }, "optional": true },
+        { "name": "customerIdIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "customerIdNum", "type": { "k": "int" }, "optional": true },
+        { "name": "yearOfBirth", "type": { "k": "int", "lb": 1901, "ub": 2155 }, "optional": true },
+        { "name": "dayOfBirth", "type": { "k": "int", "lb": 0, "ub": 370 }, "optional": true },
+        { "name": "ticketHolder", "type": { "k": "bool" } },
+        { "name": "passengerType", "type": { "k": "ref", "name": "PassengerType" }, "optional": true },
+        { "name": "passengerWithReducedMobility", "type": { "k": "bool" }, "optional": true },
+        { "name": "countryOfResidence", "type": { "k": "int", "lb": 1, "ub": 999 }, "optional": true },
+        { "name": "countryOfPassport", "type": { "k": "int", "lb": 1, "ub": 999 }, "optional": true },
+        { "name": "countryOfIdCard", "type": { "k": "int", "lb": 1, "ub": 999 }, "optional": true },
+        {
+          "name": "status",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "CustomerStatusType" } },
+          "optional": true
+        }
+      ],
+      "ext": true
+    },
+    "CustomerStatusType": {
+      "k": "seq",
+      "fields": [
+        { "name": "statusProviderNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "statusProviderIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "customerStatus", "type": { "k": "int" }, "optional": true },
+        { "name": "customerStatusDescr", "type": { "k": "ia5" }, "optional": true }
+      ],
+      "ext": false
+    },
+    "ReturnRouteDescriptionType": {
+      "k": "seq",
+      "fields": [
+        { "name": "fromStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "fromStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "toStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "toStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "fromStationNameUTF8", "type": { "k": "utf8" }, "optional": true },
+        { "name": "toStationNameUTF8", "type": { "k": "utf8" }, "optional": true },
+        { "name": "validReturnRegionDesc", "type": { "k": "utf8" }, "optional": true },
+        {
+          "name": "validReturnRegion",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "RegionalValidityType" } },
+          "optional": true
+        }
+      ],
+      "ext": true
+    },
+    "RegionalValidityType": {
+      "k": "choice",
+      "alts": [
+        { "name": "trainLink", "type": { "k": "ref", "name": "TrainLinkType" } },
+        { "name": "viaStations", "type": { "k": "ref", "name": "ViaStationType" } },
+        { "name": "zones", "type": { "k": "ref", "name": "ZoneType" } },
+        { "name": "lines", "type": { "k": "ref", "name": "LineType" } },
+        { "name": "polygone", "type": { "k": "ref", "name": "PolygoneType" } }
+      ],
+      "ext": true
+    },
+    "TrainLinkType": {
+      "k": "seq",
+      "fields": [
+        { "name": "trainNum", "type": { "k": "int" }, "optional": true },
+        { "name": "trainIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "travelDate", "type": { "k": "int", "lb": -1, "ub": 370 } },
+        { "name": "departureTime", "type": { "k": "int", "lb": 0, "ub": 1440 } },
+        { "name": "departureUTCOffset", "type": { "k": "int", "lb": -60, "ub": 60 }, "optional": true },
+        { "name": "fromStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "fromStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "toStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "toStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "fromStationNameUTF8", "type": { "k": "utf8" }, "optional": true },
+        { "name": "toStationNameUTF8", "type": { "k": "utf8" }, "optional": true }
+      ],
+      "ext": false
+    },
+    "LineType": {
+      "k": "seq",
+      "fields": [
+        { "name": "carrierNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "carrierIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "lineId", "type": { "k": "seqof", "of": { "k": "int" } }, "optional": true },
+        {
+          "name": "stationCodeTable",
+          "type": { "k": "ref", "name": "CodeTableType" },
+          "default": "stationUIC"
+        },
+        { "name": "entryStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "entryStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "terminatingStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "terminatingStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "city", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "binaryZoneId", "type": { "k": "octets" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "ZoneType": {
+      "k": "seq",
+      "fields": [
+        { "name": "carrierNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "carrierIA5", "type": { "k": "ia5" }, "optional": true },
+        {
+          "name": "stationCodeTable",
+          "type": { "k": "ref", "name": "CodeTableType" },
+          "default": "stationUIC"
+        },
+        { "name": "entryStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "entryStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "terminatingStationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "terminatingStationIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "city", "type": { "k": "int" }, "optional": true },
+        { "name": "zoneId", "type": { "k": "seqof", "of": { "k": "int" } }, "optional": true },
+        { "name": "binaryZoneId", "type": { "k": "octets" }, "optional": true },
+        { "name": "nutsCode", "type": { "k": "ia5" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "ViaStationType": {
+      "k": "seq",
+      "fields": [
+        {
+          "name": "stationCodeTable",
+          "type": { "k": "ref", "name": "CodeTableType" },
+          "default": "stationUIC"
+        },
+        { "name": "stationNum", "type": { "k": "int", "lb": 1, "ub": 9999999 }, "optional": true },
+        { "name": "stationIA5", "type": { "k": "ia5" }, "optional": true },
+        {
+          "name": "alternativeRoutes",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "ViaStationType" } },
+          "optional": true
+        },
+        {
+          "name": "route",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "ViaStationType" } },
+          "optional": true
+        },
+        { "name": "border", "type": { "k": "bool" } },
+        {
+          "name": "carrierNum",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 32000 } },
+          "optional": true
+        },
+        { "name": "carrierIA5", "type": { "k": "seqof", "of": { "k": "ia5" } }, "optional": true },
+        { "name": "seriesId", "type": { "k": "int" }, "optional": true },
+        { "name": "routeId", "type": { "k": "int" }, "optional": true }
+      ],
+      "ext": true
+    },
+    "PolygoneType": {
+      "k": "seq",
+      "fields": [
+        { "name": "firstEdge", "type": { "k": "ref", "name": "GeoCoordinateType" } },
+        { "name": "edges", "type": { "k": "seqof", "of": { "k": "ref", "name": "DeltaCoordinates" } } }
+      ],
+      "ext": false
+    },
+    "TokenType": {
+      "k": "seq",
+      "fields": [
+        { "name": "tokenProviderNum", "type": { "k": "int" }, "optional": true },
+        { "name": "tokenProviderIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "tokenSpecification", "type": { "k": "ia5" }, "optional": true },
+        { "name": "token", "type": { "k": "octets" } }
+      ],
+      "ext": false
+    },
+    "TicketLinkType": {
+      "k": "seq",
+      "fields": [
+        { "name": "referenceIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "referenceNum", "type": { "k": "int" }, "optional": true },
+        { "name": "issuerName", "type": { "k": "utf8" }, "optional": true },
+        { "name": "issuerPNR", "type": { "k": "ia5" }, "optional": true },
+        { "name": "productOwnerNum", "type": { "k": "int", "lb": 1, "ub": 32000 }, "optional": true },
+        { "name": "productOwnerIA5", "type": { "k": "ia5" }, "optional": true },
+        { "name": "ticketType", "type": { "k": "ref", "name": "TicketType" }, "default": "openTicket" },
+        { "name": "linkMode", "type": { "k": "ref", "name": "LinkMode" }, "default": "issuedTogether" }
+      ],
+      "ext": true
+    },
+    "CodeTableType": {
+      "k": "enum",
+      "items": [
+        "stationUIC",
+        "stationUICReservation",
+        "stationERA",
+        "localCarrierStationCodeTable",
+        "proprietaryIssuerStationCodeTable"
+      ],
+      "ext": false
+    },
+    "ServiceType": { "k": "enum", "items": ["seat", "couchette", "berth", "carcarriage"], "ext": false },
+    "PassengerType": {
+      "k": "enum",
+      "items": [
+        "adult",
+        "senior",
+        "child",
+        "youth",
+        "dog",
+        "bicycle",
+        "freeAddonPassenger",
+        "freeAddonChild"
+      ],
+      "ext": true
+    },
+    "TicketType": {
+      "k": "enum",
+      "items": ["openTicket", "pass", "reservation", "carCarriageReservation"],
+      "ext": true
+    },
+    "LinkMode": { "k": "enum", "items": ["issuedTogether", "onlyValidInCombination"], "ext": true },
+    "PlacesType": {
+      "k": "seq",
+      "fields": [
+        { "name": "coach", "type": { "k": "ia5" }, "optional": true },
+        { "name": "placeString", "type": { "k": "ia5" }, "optional": true },
+        { "name": "placeDescription", "type": { "k": "utf8" }, "optional": true },
+        { "name": "placeIA5", "type": { "k": "seqof", "of": { "k": "ia5" } }, "optional": true },
+        {
+          "name": "placeNum",
+          "type": { "k": "seqof", "of": { "k": "int", "lb": 1, "ub": 254 } },
+          "optional": true
+        }
+      ],
+      "ext": false
+    },
+    "PriceTypeType": {
+      "k": "enum",
+      "items": ["noPrice", "reservationFee", "supplement", "travelPrice"],
+      "ext": false
+    },
+    "BerthTypeType": {
+      "k": "enum",
+      "items": ["single", "special", "double", "t2", "t3", "t4"],
+      "ext": false
+    },
+    "CompartmentGenderType": {
+      "k": "enum",
+      "items": ["unspecified", "family", "female", "male", "mixed"],
+      "ext": true
+    },
+    "GenderType": { "k": "enum", "items": ["unspecified", "female", "male", "other"], "ext": true },
+    "TravelClassType": {
+      "k": "enum",
+      "items": ["notApplicable", "first", "second", "tourist", "comfort", "premium", "business", "all"],
+      "ext": true
+    },
+    "BerthDetailData": {
+      "k": "seq",
+      "fields": [
+        { "name": "berthType", "type": { "k": "ref", "name": "BerthTypeType" } },
+        { "name": "numberOfBerths", "type": { "k": "int", "lb": 1, "ub": 999 } },
+        { "name": "gender", "type": { "k": "ref", "name": "CompartmentGenderType" }, "default": "family" }
+      ],
+      "ext": true
+    },
+    "CompartmentDetailsType": {
+      "k": "seq",
+      "fields": [
+        { "name": "coachType", "type": { "k": "int", "lb": 1, "ub": 99 }, "optional": true },
+        { "name": "compartmentType", "type": { "k": "int", "lb": 1, "ub": 99 }, "optional": true },
+        { "name": "specialAllocation", "type": { "k": "int", "lb": 1, "ub": 99 }, "optional": true },
+        { "name": "coachTypeDescr", "type": { "k": "utf8" }, "optional": true },
+        { "name": "compartmentTypeDescr", "type": { "k": "utf8" }, "optional": true },
+        { "name": "specialAllocationDescr", "type": { "k": "utf8" }, "optional": true },
+        {
+          "name": "position",
+          "type": { "k": "ref", "name": "CompartmentPositionType" },
+          "default": "unspecified"
+        }
+      ],
+      "ext": true
+    },
+    "LuggageRestrictionType": {
+      "k": "seq",
+      "fields": [
+        { "name": "maxHandLuggagePieces", "type": { "k": "int", "lb": 0, "ub": 99 }, "default": 3 },
+        { "name": "maxNonHandLuggagePieces", "type": { "k": "int", "lb": 0, "ub": 99 }, "default": 1 },
+        {
+          "name": "registeredLuggage",
+          "type": { "k": "seqof", "of": { "k": "ref", "name": "RegisteredLuggageType" } },
+          "optional": true
+        }
+      ],
+      "ext": true
+    },
+    "RegisteredLuggageType": {
+      "k": "seq",
+      "fields": [
+        { "name": "registrationId", "type": { "k": "ia5" }, "optional": true },
+        { "name": "maxWeight", "type": { "k": "int", "lb": 1, "ub": 99 }, "optional": true },
+        { "name": "maxSize", "type": { "k": "int", "lb": 1, "ub": 300 }, "optional": true }
+      ],
+      "ext": true
+    },
+    "GeoCoordinateType": {
+      "k": "seq",
+      "fields": [
+        { "name": "geoUnit", "type": { "k": "ref", "name": "GeoUnitType" }, "default": "milliDegree" },
+        {
+          "name": "coordinateSystem",
+          "type": { "k": "ref", "name": "GeoCoordinateSystemType" },
+          "default": "wgs84"
+        },
+        {
+          "name": "hemisphereLongitude",
+          "type": { "k": "ref", "name": "HemisphereLongitudeType" },
+          "default": "east"
+        },
+        {
+          "name": "hemisphereLatitude",
+          "type": { "k": "ref", "name": "HemisphereLatitudeType" },
+          "default": "north"
+        },
+        { "name": "longitude", "type": { "k": "int" } },
+        { "name": "latitude", "type": { "k": "int" } },
+        { "name": "accuracy", "type": { "k": "ref", "name": "GeoUnitType" }, "optional": true }
+      ],
+      "ext": false
+    },
+    "DeltaCoordinates": {
+      "k": "seq",
+      "fields": [
+        { "name": "longitude", "type": { "k": "int" } },
+        { "name": "latitude", "type": { "k": "int" } }
+      ],
+      "ext": false
+    },
+    "GeoCoordinateSystemType": { "k": "enum", "items": ["wgs84", "grs80"], "ext": false },
+    "GeoUnitType": {
+      "k": "enum",
+      "items": ["microDegree", "tenthmilliDegree", "milliDegree", "centiDegree", "deciDegree"],
+      "ext": false
+    },
+    "HemisphereLongitudeType": { "k": "enum", "items": ["east", "west"], "ext": false },
+    "HemisphereLatitudeType": { "k": "enum", "items": ["north", "south"], "ext": false },
+    "LoadingDeckType": { "k": "enum", "items": ["unspecified", "upper", "lower"], "ext": false },
+    "CompartmentPositionType": {
+      "k": "enum",
+      "items": ["unspecified", "upperLevel", "lowerLevel"],
+      "ext": false
+    },
+    "RoofRackType": {
+      "k": "enum",
+      "items": [
+        "norack",
+        "roofRailing",
+        "luggageRack",
+        "skiRack",
+        "boxRack",
+        "rackWithOneBox",
+        "rackWithTwoBoxes",
+        "bicycleRack",
+        "otherRack"
+      ],
+      "ext": true
+    }
+  }
+}

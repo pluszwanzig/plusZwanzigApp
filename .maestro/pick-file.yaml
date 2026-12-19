@@ -1,0 +1,11 @@
+# Tap file ${FILE} in the system file picker: unless it is already shown, open "Downloads" in the side bar
+# (files pushed via adb are there).
+appId: io.github.pluszwanzig.app
+---
+- runFlow:
+    when:
+      notVisible: ${FILE}
+    commands:
+      - tapOn: Show roots
+      - tapOn: Downloads
+- tapOn: ${FILE}

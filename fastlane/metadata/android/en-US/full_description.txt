@@ -1,0 +1,12 @@
+<p>If your Deutsche Bahn train is at least 20 minutes late or cancelled, the train restriction is lifted: your ticket is then valid on other trains too. +20 keeps track of such tickets so you use them later instead of forgetting them.</p>
+<ul>
+<li>Share or pick the ticket PDF: +20 reads route, day of travel, train and validity from text and barcode.</li>
+<li>Mark the train restriction as lifted, with reason, date and delay.</li>
+<li>Keep the proof: a photo of the departure board, a screenshot from the DB Navigator or a note.</li>
+<li>Deadlines at a glance: usable until one year after the day of travel, marked in time before they expire.</li>
+<li>Ticket check mode: shows the original PDF with its barcode, bright and full screen.</li>
+<li>Encrypted backup for moving to a new phone.</li>
+</ul>
+<p>Privacy: the app has no internet permission. No account, no ads, no tracking. Everything stays on your device.</p>
+<p>+20 is not a Deutsche Bahn product and is not affiliated with Deutsche Bahn. Whether the train restriction is lifted is governed by passenger rights; the app only helps you remember.</p>
+<p>The app is available in German and English.</p>

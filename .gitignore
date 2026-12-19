@@ -1,0 +1,27 @@
+# Real tickets
+fixtures/private/
+
+# Dependencies and builds
+node_modules/
+dist/
+build/
+.expo/
+/android/
+/ios/
+*.apk
+*.aab
+
+# Local environment and credentials
+.env*
+*.keystore
+!debug.keystore
+
+# Editor and system
+.vscode/
+.idea/
+.DS_Store
+
+# Expo
+expo-env.d.ts
+.metro-health-check*
+*.tsbuildinfo

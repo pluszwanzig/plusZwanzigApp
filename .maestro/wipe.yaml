@@ -1,0 +1,38 @@
+# "Delete all tickets" in the settings: cancel first (nothing happens), then confirm.
+# The button sits at the end of the settings screen, so scroll to it first.
+appId: io.github.pluszwanzig.app
+name: Delete everything
+---
+- launchApp
+- tapOn:
+    id: tab-settings
+- scrollUntilVisible:
+    element:
+      id: settings-delete-all
+    centerElement: true
+- tapOn:
+    id: settings-delete-all
+- tapOn:
+    id: cancel
+- tapOn:
+    id: tab-tickets
+- assertVisible: '.*→.*'
+- tapOn:
+    id: tab-settings
+- scrollUntilVisible:
+    element:
+      id: settings-delete-all
+    centerElement: true
+- tapOn:
+    id: settings-delete-all
+- tapOn:
+    id: confirm-delete
+- scrollUntilVisible:
+    element:
+      id: delete-all-done
+    centerElement: true
+- assertVisible:
+    id: delete-all-done
+- tapOn:
+    id: tab-tickets
+- assertNotVisible: '.*→.*'

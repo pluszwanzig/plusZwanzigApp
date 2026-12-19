@@ -1,0 +1,19 @@
+# Delete one journey: afterwards the list is empty (scripts/e2e.sh also checks that no file remains).
+appId: io.github.pluszwanzig.app
+name: Delete journey
+---
+- launchApp
+- tapOn: '.*→.*'
+- scrollUntilVisible:
+    element:
+      id: delete-journey
+    centerElement: true
+- tapOn:
+    id: delete-journey
+- assertVisible:
+    id: confirm-delete
+- tapOn:
+    id: confirm-delete
+- assertVisible:
+    id: tickets-screen
+- assertNotVisible: '.*→.*'

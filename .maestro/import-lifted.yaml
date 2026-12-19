@@ -1,0 +1,60 @@
+# On the day of travel: "train binding lifted?" → yes, with delay. The detail screen then recommends an
+# image; a note alone does not end the reminder. Needs the clock on the day of travel (scripts/e2e.sh).
+appId: io.github.pluszwanzig.app
+name: Import, lifted
+---
+- runFlow: import-steps.yaml
+- scrollUntilVisible:
+    element:
+      id: release-yes
+    centerElement: true
+    timeout: 30000
+- tapOn:
+    id: release-yes
+- scrollUntilVisible:
+    element:
+      id: release-delay
+    centerElement: true
+- tapOn:
+    id: release-delay
+- inputText: '35'
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: review-save
+    centerElement: true
+- tapOn:
+    id: review-save
+- extendedWaitUntil:
+    visible:
+      id: detail-screen
+    timeout: 10000
+- assertVisible:
+    id: released
+# Only the delay from adding the ticket: an image is recommended.
+- scrollUntilVisible:
+    element:
+      id: evidence-reminder-noImage
+    centerElement: true
+- tapOn:
+    id: evidence-reminder-add
+- tapOn:
+    id: evidence-note
+- inputText: Anzeige sagt +35
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: evidence-submit
+    centerElement: true
+- tapOn:
+    id: evidence-submit
+- extendedWaitUntil:
+    visible:
+      id: detail-screen
+    timeout: 10000
+# Counter-check: a note is no image, the reminder stays.
+- scrollUntilVisible:
+    element:
+      id: evidence-reminder-noImage
+    centerElement: true
+- back

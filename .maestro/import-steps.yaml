@@ -1,0 +1,26 @@
+# Shared steps: fresh install (setup → "later"), pick ${TICKET_FILE} from Downloads, wait for the review screen.
+appId: io.github.pluszwanzig.app
+---
+- launchApp:
+    clearState: true
+# On smaller screens the setup buttons sit at or below the lower edge, partly behind the navigation bar,
+# where Maestro still counts them as visible. Wait until the screen is drawn, then scroll to the end.
+- extendedWaitUntil:
+    visible:
+      id: setup-later
+    timeout: 15000
+- scroll
+- tapOn:
+    id: setup-later
+- tapOn:
+    id: add-ticket
+- tapOn:
+    id: import-pdf
+- runFlow:
+    file: pick-file.yaml
+    env:
+      FILE: ${TICKET_FILE}
+- extendedWaitUntil:
+    visible:
+      id: review-screen
+    timeout: 30000

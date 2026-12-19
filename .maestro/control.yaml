@@ -1,0 +1,19 @@
+# Control mode: original PDF visible, "close" leads back.
+appId: io.github.pluszwanzig.app
+name: Control mode
+---
+- launchApp
+- tapOn: '.*→.*'
+- scrollUntilVisible:
+    element:
+      id: show-ticket
+    centerElement: true
+- tapOn:
+    id: show-ticket
+- assertVisible:
+    id: control-header
+- tapOn:
+    id: control-close
+- assertVisible:
+    id: detail-screen
+- back
