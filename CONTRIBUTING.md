@@ -54,6 +54,14 @@ Texts live in `src/i18n/locales/de.json` and `en.json` with the same structure; 
 - After adding or updating a native dependency, run `npm run deps:lock` and review the diff of `gradle/verification-metadata.xml`.
 - Run `npm run licenses:build` so the in-app licence list stays complete.
 
+## Commits and branches
+
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `type: subject`, in English, imperative, about 60 characters at most, no full stop. Add a body only when the reason is not obvious.
+- Types: `feat` (new feature), `fix` (bug fix), `docs` (README, guides, store texts), `test` (tests and UI flows), `build` (dependencies, Gradle, packaging), `refactor` (no change in behaviour), `chore` (everything else, e.g. updating the station list).
+- One concern per commit.
+- Small changes go straight to `main`; larger work gets its own branch and a pull request.
+- Releases are tagged `vX.Y.Z`.
+
 ## Releases and F-Droid
 
 - Before each release, update the station list: `npm run stations:fetch` downloads the current [OpenStation](https://github.com/dbinfrago/openstation-docs) data (DB InfraGO, CC0) and keeps the names from the frozen 2020 list (`scripts/data/stations-2020.json`) that OpenStation lacks: stations it does not cover and older spellings that tickets still print. The script fails on ambiguous names. Then run `npm run licenses:build` and review the diff of `assets/stations/stations.json`.
