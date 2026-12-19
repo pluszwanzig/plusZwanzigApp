@@ -8,6 +8,12 @@ Android app for Deutsche Bahn tickets whose train restriction (Zugbindung) has b
 
 With an expected delay of 20 minutes or more at the destination, a saver fare ticket is no longer bound to the booked train. +20 keeps track of which tickets became flexible, how long they remain usable, and what proves it.
 
+<p>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="240" alt="Ticket list with open tickets and their deadlines" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="240" alt="Ticket details: restriction lifted, usable until, proof" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="240" alt="Proof page for the ticket check" />
+</p>
+
 ## Features
 
 - Import tickets: PDF via the share menu or the file picker, or type them in
